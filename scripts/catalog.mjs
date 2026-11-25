@@ -2,6 +2,10 @@ import { descriptions as interactions } from './catalog-interactions.mjs'
 import { descriptions as expansion } from './catalog-expansion.mjs'
 
 export const descriptions = {
+  conversation: ['AI', 'A readable conversation with clear authorship.', 'Compose Message inside Conversation. Announce turn status separately; do not make every streamed token a live announcement. The application owns scroll behavior and history.'],
+  'chat-composer': ['AI', 'A familiar place to ask and refine.', 'Control value and onValueChange; onSend receives trimmed text. Enter sends, Shift+Enter inserts a line, and IME composition stays native. Set busy and onStop during generation; report failures alongside the composer.'],
+  'tool-call': ['AI', 'Visible progress for work behind a response.', 'Use actual runtime state and human-readable details. Native disclosure supports keyboard interaction. Never expose secrets or private reasoning in tool details.'],
+  'source-citation': ['AI', 'Evidence that is one click away.', 'Pass a validated source href, descriptive source name and optional version. The application must enforce source access and keep cited passages available.'],
   ...interactions,
   ...expansion,
   button: ['Actions', 'A clear next step, with quiet alternatives.', 'Use solid for the primary action, soft for a companion, outline for a boundary and ghost for a quiet action. Loading preserves the label and blocks repeated clicks.'],

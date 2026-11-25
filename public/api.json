@@ -498,6 +498,97 @@
     "dependencies": []
   },
   {
+    "name": "chat-composer",
+    "title": "ChatComposer",
+    "category": "AI",
+    "description": "A familiar place to ask and refine.",
+    "guidance": "Control value and onValueChange; onSend receives trimmed text. Enter sends, Shift+Enter inserts a line, and IME composition stays native. Set busy and onStop during generation; report failures alongside the composer.",
+    "exports": [
+      "ChatComposer"
+    ],
+    "api": [
+      {
+        "name": "ChatComposer",
+        "description": "Enter sends; Shift+Enter inserts a line. Composition and modifier keys retain native behavior.",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "onValueChange",
+            "type": "(value: string) => void",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "onSend",
+            "type": "(value: string) => void",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "onStop",
+            "type": "(() => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Message"
+          },
+          {
+            "name": "sendLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Send message"
+          },
+          {
+            "name": "stopLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Stop response"
+          },
+          {
+            "name": "maxLength",
+            "type": "number",
+            "required": false,
+            "description": "",
+            "default": 8000
+          },
+          {
+            "name": "placeholder",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "dependencies": []
+  },
+  {
     "name": "checkbox",
     "title": "Checkbox",
     "category": "Forms",
@@ -949,6 +1040,44 @@
       "radix-ui@^1.8.1",
       "lucide-react@^1.67.0"
     ]
+  },
+  {
+    "name": "conversation",
+    "title": "Conversation",
+    "category": "AI",
+    "description": "A readable conversation with clear authorship.",
+    "guidance": "Compose Message inside Conversation. Announce turn status separately; do not make every streamed token a live announcement. The application owns scroll behavior and history.",
+    "exports": [
+      "Conversation",
+      "Message"
+    ],
+    "api": [
+      {
+        "name": "Conversation",
+        "description": "A named transcript. Announce turn status separately to avoid reading every streamed token.",
+        "props": []
+      },
+      {
+        "name": "Message",
+        "description": "",
+        "props": [
+          {
+            "name": "author",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "tone",
+            "type": "\"user\" | \"assistant\"",
+            "required": false,
+            "description": "",
+            "default": "assistant"
+          }
+        ]
+      }
+    ],
+    "dependencies": []
   },
   {
     "name": "dialog",
@@ -2322,6 +2451,37 @@
     ]
   },
   {
+    "name": "source-citation",
+    "title": "SourceCitation",
+    "category": "AI",
+    "description": "Evidence that is one click away.",
+    "guidance": "Pass a validated source href, descriptive source name and optional version. The application must enforce source access and keep cited passages available.",
+    "exports": [
+      "SourceCitation"
+    ],
+    "api": [
+      {
+        "name": "SourceCitation",
+        "description": "A real source link; the application owns URL validation and source access.",
+        "props": [
+          {
+            "name": "source",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "dependencies": []
+  },
+  {
     "name": "spinner",
     "title": "Spinner",
     "category": "Feedback",
@@ -2918,6 +3078,43 @@
     "dependencies": [
       "radix-ui@^1.8.1"
     ]
+  },
+  {
+    "name": "tool-call",
+    "title": "ToolCall",
+    "category": "AI",
+    "description": "Visible progress for work behind a response.",
+    "guidance": "Use actual runtime state and human-readable details. Native disclosure supports keyboard interaction. Never expose secrets or private reasoning in tool details.",
+    "exports": [
+      "ToolCall"
+    ],
+    "api": [
+      {
+        "name": "ToolCall",
+        "description": "Native disclosure for structured tool activity. Pass human-readable, redacted details.",
+        "props": [
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "state",
+            "type": "\"pending\" | \"running\" | \"completed\" | \"failed\" | \"cancelled\" | \"blocked\"",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "statusLabel",
+            "type": "string",
+            "required": false,
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "dependencies": []
   },
   {
     "name": "tooltip",

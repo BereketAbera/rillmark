@@ -1,8 +1,10 @@
 # Rillmark
 
-48 expressive React components with three coordinated visual presets and accessible interaction. React 19 is required. The package and documentation use the same canonical Rillmark implementation.
+52 expressive React components with three coordinated visual presets and accessible interaction. React 19 is required. The package and documentation use the same canonical Rillmark implementation.
 
 [Documentation and live examples](https://rillmark.vercel.app)
+
+This development checkout is `0.3.0-dev.0` and has not been published. The four AI modules are experimental; the existing exports remain compatible with 0.2.0.
 
 ## Install
 
@@ -69,3 +71,7 @@ npx skills add ./node_modules/rillmark --skill rillmark -a codex -a claude-code 
 ```
 
 This installs project-scoped copies through the standard Agent Skills installer. The skill starts with the focused documentation at [llms.txt](https://rillmark.vercel.app/llms.txt).
+
+## AI interface components
+
+`rillmark/conversation` exports `Conversation` and `Message`; `rillmark/chat-composer`, `rillmark/tool-call` and `rillmark/source-citation` provide a keyboard-aware composer, tool activity disclosure and versioned source links. They have no model SDK or backend dependency. Applications own message persistence, authorization, content sanitization, tool execution and retrieval. Use the compiling examples and generated API pages from this checkout until this version is released.

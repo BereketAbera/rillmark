@@ -21,11 +21,13 @@
 - [ButtonGroup](./docs/components/button-group.md): Related actions, kept together.
 - [Button](./docs/components/button.md): A clear next step, with quiet alternatives.
 - [Card](./docs/components/card.md): A home for related information.
+- [ChatComposer](./docs/components/chat-composer.md): A familiar place to ask and refine.
 - [Checkbox](./docs/components/checkbox.md): An independent choice, clearly marked.
 - [Collapsible](./docs/components/collapsible.md): Supporting details, close at hand.
 - [Combobox](./docs/components/combobox.md): Find a choice without losing your place.
 - [Command](./docs/components/command.md): Find the next action without leaving your work.
 - [ContextMenu](./docs/components/context-menu.md): Useful actions attached to the work.
+- [Conversation](./docs/components/conversation.md): A readable conversation with clear authorship.
 - [Dialog](./docs/components/dialog.md): A focused task, with a clear way back.
 - [DropdownMenu](./docs/components/dropdown-menu.md): Actions, right where they belong.
 - [EmptyState](./docs/components/empty-state.md): A useful next step when there is nothing here.
@@ -48,6 +50,7 @@
 - [Sheet](./docs/components/sheet.md): A little more room, alongside the work.
 - [Skeleton](./docs/components/skeleton.md): A quiet placeholder for what comes next.
 - [Slider](./docs/components/slider.md): Fine control across a range.
+- [SourceCitation](./docs/components/source-citation.md): Evidence that is one click away.
 - [Spinner](./docs/components/spinner.md): A small sign that work is underway.
 - [Stepper](./docs/components/stepper.md): A clear path through a larger task.
 - [Switch](./docs/components/switch.md): An immediate on or off decision.
@@ -59,6 +62,7 @@
 - [Toast](./docs/components/toast.md): An update that respects the current task.
 - [ToggleGroup](./docs/components/toggle-group.md): Related choices in one compact row.
 - [Toggle](./docs/components/toggle.md): A small action with a persistent state.
+- [ToolCall](./docs/components/tool-call.md): Visible progress for work behind a response.
 - [Tooltip](./docs/components/tooltip.md): A short, optional explanation.
 
 Read only the relevant component pages. Their examples compile as part of the site. Use className and semantic CSS variables for customization. Full readable component source is linked from each page.
