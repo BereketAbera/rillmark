@@ -45,14 +45,15 @@ export function Combobox({ options, value, defaultValue = "", onValueChange, pla
 
   React.useEffect(() => {
     const form = inputRef.current?.form
-    function reset() {
+    const reset = (event: Event) => queueMicrotask(() => {
+      if (event.defaultPrevented) return
       if (value === undefined) setInternalValue(defaultValue)
       setQuery("")
       setOpen(false)
-    }
+    })
     form?.addEventListener("reset", reset)
     return () => form?.removeEventListener("reset", reset)
-  }, [defaultValue, value])
+  }, [defaultValue, value, props.form])
 
   React.useEffect(() => {
     if (active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: "nearest" })
@@ -92,14 +93,14 @@ export function Combobox({ options, value, defaultValue = "", onValueChange, pla
         <div ref={anchorRef} data-slot="combobox" className="relative w-full min-w-0">
           <input {...props} {...control} ref={inputRef} role="combobox" type="text" autoComplete="off" spellCheck={false} aria-autocomplete="list" aria-expanded={open && !control.disabled && !props.readOnly} aria-controls={listId} aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined} value={open ? query : selected?.label ?? ""} placeholder={open ? searchPlaceholder : placeholder} className={cn("h-11 w-full min-w-0 rounded-xl rounded-tr-(--radius-corner) border border-input bg-card py-2 pr-10 pl-3.5 text-base text-foreground shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive md:text-sm motion-reduce:transition-none", className)} onFocus={(event) => { onFocus?.(event); if (!event.defaultPrevented) showOptions() }} onClick={(event) => { onClick?.(event); if (!event.defaultPrevented && !open) showOptions() }} onBlur={(event) => { onBlur?.(event); if (!event.defaultPrevented) setOpen(false) }} onChange={(event) => { const nextQuery = event.target.value; setQuery(nextQuery); setOpen(true); const firstEnabled = options.filter((option) => [option.label, ...(option.keywords ?? [])].join(" ").toLocaleLowerCase().includes(nextQuery.toLocaleLowerCase().trim())).findIndex((option) => !option.disabled); setActiveIndex(firstEnabled) }} onKeyDown={(event) => {
             onKeyDown?.(event)
-            if (event.defaultPrevented || props.readOnly) return
+            if (event.defaultPrevented || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || props.readOnly) return
             if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); move(event.key === "ArrowDown" ? 1 : -1) }
             if (event.key === "Enter" && open) { event.preventDefault(); if (active >= 0) choose(filtered[active]) }
             if (event.key === "Escape" && open) { event.preventDefault(); setOpen(false) }
             if (event.key === "Tab") setOpen(false)
           }} />
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="pointer-events-none absolute top-3.5 right-3.5 size-4 text-muted-foreground"><path d="m4 6 4 4 4-4" /></svg>
-          {name && <input type="hidden" name={name} value={selectedValue} disabled={control.disabled} />}
+          {name && <input type="hidden" name={name} form={props.form} value={selectedValue} disabled={control.disabled} />}
         </div>
       </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal>
