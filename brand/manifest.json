@@ -1,0 +1,24 @@
+{
+  "name": "Rillmark \u2014 a considered flow",
+  "generator": "scripts/generate-brand.py",
+  "palette": {
+    "ink": "#245f55",
+    "paper": "#fffdf7",
+    "sage": "#e6eddf",
+    "moss": "#8da78b",
+    "ochre": "#d8a54b"
+  },
+  "assets": [
+    "app-icon.svg",
+    "flow-landscape.svg",
+    "flow-pattern.svg",
+    "identity-board.svg",
+    "illustration-canvas.svg",
+    "illustration-sources.svg",
+    "illustration-tools.svg",
+    "logo-reverse.svg",
+    "logo.svg",
+    "mark-reverse.svg",
+    "mark.svg"
+  ]
+}
