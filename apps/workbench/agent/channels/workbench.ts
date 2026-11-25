@@ -29,9 +29,10 @@ export function workbenchChannel({ fixture = false } = {}) { return defineChanne
     const { database } = await import('../../lib/database')
     const signedIn = authenticated(request)
     if (!signedIn) return json({ authenticated: false })
-    const sources = await database().query('SELECT count(*)::int AS count,count(embedding)::int AS embedded FROM wb_sources WHERE active')
+    const { embeddingConfiguration } = await import('../../lib/retrieval')
+    const sources = await database().query('SELECT count(*)::int AS count,count(embedding) FILTER (WHERE embedding_model=$1)::int AS embedded FROM wb_sources WHERE active',[embeddingConfiguration().identity])
     const { modelOptions, modelAvailable, defaultModel } = await import('../../lib/models')
-    const models = modelOptions().map((model) => ({ id: model.id, label: model.label, provider: model.provider, available: modelAvailable(model) }))
+    const models = modelOptions().map((model) => ({ id: model.id, label: model.label, provider: model.provider, automatic: Boolean(model.routing), available: fixture || modelAvailable(model) }))
     return json({ authenticated: true, provider: fixture ? 'fixture' : defaultModel().provider, configured: fixture || models.some((model) => model.available), models, defaultModel: defaultModel().id, sources: sources.rows[0] })
   }),
   POST('/eve/v1/workbench/login', async (request) => {
@@ -61,13 +62,19 @@ export function workbenchChannel({ fixture = false } = {}) { return defineChanne
     const result = await database().query('SELECT model_id FROM wb_sessions WHERE id=$1', [sessionIdSchema.parse(params.id)])
     return json({ modelId: result.rows[0]?.model_id ?? defaultModel().id })
   }),
+  GET('/eve/v1/workbench/sessions/:id/runs', async (request, {params}) => {
+    await protect(request)
+    const { database } = await import('../../lib/database')
+    const result = await database().query('SELECT payload FROM wb_model_calls WHERE session_id=$1 ORDER BY started_at DESC LIMIT 30',[sessionIdSchema.parse(params.id)])
+    return json(result.rows.map((row) => row.payload))
+  }),
   POST('/eve/v1/workbench/sessions/:id/model', async (request, { params }) => {
     await protect(request)
     try {
       const { modelId } = z.object({ modelId: z.string().max(60) }).strict().parse(await boundedJson(request))
       const { modelOptions, modelAvailable } = await import('../../lib/models')
       const choice = modelOptions().find((option) => option.id === modelId)
-      if (!choice || !modelAvailable(choice)) return json({ error: 'This model is not configured on the server.' }, 400)
+      if (!choice || (!fixture && !modelAvailable(choice))) return json({ error: 'This model is not configured on the server.' }, 400)
       const { database } = await import('../../lib/database')
       await database().query('INSERT INTO wb_sessions(id,model_id) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET model_id=EXCLUDED.model_id', [sessionIdSchema.parse(params.id), choice.id])
       return json({ modelId: choice.id })

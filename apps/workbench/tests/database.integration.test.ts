@@ -6,6 +6,7 @@ import { database, getDraft, saveDraft } from '../lib/database'
 import { starterDraft } from '../lib/draft'
 import { refreshIndex, searchGuidance } from '../lib/retrieval'
 import { sessionModel, turnModel } from '../lib/models'
+import { recordModelCall } from '../lib/model-calls'
 
 vi.mock('ai', async (original) => ({ ...await original<typeof import('ai')>(), embed: vi.fn(), embedMany: vi.fn() }))
 
@@ -17,11 +18,13 @@ describe.runIf(enabled)('PostgreSQL and retrieval integration', () => {
     if (!url.pathname.endsWith('_test')) throw new Error('TEST_DATABASE_URL must use a dedicated database ending in _test.')
     process.env.DATABASE_URL = url.toString()
     // Never consume model credentials in deterministic database tests.
-    delete process.env.OPENAI_API_KEY; delete process.env.AI_GATEWAY_API_KEY; delete process.env.ANTHROPIC_API_KEY
+    delete process.env.OPENAI_API_KEY; delete process.env.AI_GATEWAY_API_KEY; delete process.env.ANTHROPIC_API_KEY; delete process.env.OPENROUTER_API_KEY
+    process.env.EMBEDDING_PROVIDER='openai'
     await database().query(await readFile(new URL('../migrations/001-workbench.sql', import.meta.url), 'utf8'))
     await refreshIndex()
   })
   afterAll(async () => {
+    await database().query('DELETE FROM wb_model_calls WHERE session_id = ANY($1::text[])', [ids])
     await database().query('DELETE FROM wb_turn_models WHERE session_id = ANY($1::text[])', [ids])
     await database().query('DELETE FROM wb_revisions WHERE session_id = ANY($1::text[])', [ids])
     await database().query('DELETE FROM wb_sessions WHERE id = ANY($1::text[])', [ids])
@@ -105,5 +108,20 @@ describe.runIf(enabled)('PostgreSQL and retrieval integration', () => {
     delete process.env.OPENAI_API_KEY
     await expect(sessionModel(id)).rejects.toThrow('unavailable')
     delete process.env.WORKBENCH_MODELS
+  })
+  it('pins the Auto policy for a turn and persists reported call metadata without inventing costs', async () => {
+    const id=`test-${randomUUID()}`;ids.push(id)
+    process.env.OPENROUTER_API_KEY='fixture-only'
+    try {
+      const choice=await turnModel(id,'auto-turn')
+      expect(choice.routing?.costTier).toBe('medium')
+      await database().query('INSERT INTO wb_sessions(id,model_id) VALUES($1,$2)',[id,'auto-economy'])
+      expect((await turnModel(id,'auto-turn')).routing?.costTier).toBe('medium')
+      expect((await turnModel(id,'next-turn')).routing?.costTier).toBe('low')
+      const call={id:randomUUID(),sessionId:id,turnId:'auto-turn',selection:choice.label,requestedModel:'openrouter/auto',actualModel:'fixture/model',generationId:'fixture-generation',provider:null,state:'completed' as const,startedAt:new Date().toISOString(),durationMs:100,inputTokens:20,outputTokens:10,costUsd:null}
+      await recordModelCall(call);await recordModelCall({...call,durationMs:150})
+      const rows=(await database().query('SELECT payload FROM wb_model_calls WHERE session_id=$1',[id])).rows
+      expect(rows).toHaveLength(1);expect(rows[0].payload).toMatchObject({actualModel:'fixture/model',durationMs:150,costUsd:null})
+    } finally { delete process.env.OPENROUTER_API_KEY }
   })
 })

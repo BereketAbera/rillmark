@@ -10,6 +10,8 @@ This Compose project is independent of the existing documentation image and Kube
 4. If the GHCR images are private, authorize read-only pulls on the host. Keep that credential outside the repository. Record and verify the host's SSH key independently.
 5. Configure GitHub environment `workbench-production` with `WORKBENCH_SSH_HOST`, `WORKBENCH_SSH_USER`, `WORKBENCH_SSH_KEY`, and `WORKBENCH_SSH_KNOWN_HOSTS`. Set repository variable `WORKBENCH_DEPLOY_ENABLED=true` only after provisioning. Protect the environment as appropriate. No deployment is enabled by default.
 
+The default provider is OpenRouter: put `OPENROUTER_API_KEY` in the host's protected `.env`. The same key covers chat and fixed-model embeddings. Configure its spending limit in OpenRouter; Auto's cost tier is a preference, not a monetary cap. See the [Workbench model configuration](../../apps/workbench/README.md#openrouter-one-key-automatic-or-manual-selection) for explicit Auto candidates and manual choices. Validate the public model catalog with `npm run check:models` before a release. The release's indexing step makes billable embedding requests when the key is configured.
+
 ## Release
 
 The Workbench workflow runs unit, PostgreSQL, export-compilation, browser and container checks, plus a production npm audit. It reports all image vulnerability findings and blocks fixable critical findings using the same pinned Trivy release as the existing image workflow. Main builds are pushed to the canonical repository's GHCR namespace. Deployments use the resulting immutable digests, not a moving `latest` tag:

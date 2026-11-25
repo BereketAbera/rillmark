@@ -1,21 +1,35 @@
 import { z } from 'zod'
+const exactModel = z.string().regex(/^[a-z0-9][a-z0-9._-]*\/[a-zA-Z0-9][a-zA-Z0-9._:-]*$/)
 const modelSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,60}$/), label: z.string().min(1).max(80),
-  provider: z.enum(['openai', 'anthropic', 'gateway']), model: z.string().min(1).max(120).optional(),
+  provider: z.enum(['openrouter', 'openai', 'anthropic', 'gateway']), model: z.string().min(1).max(120).optional(),
   contextWindowTokens: z.number().int().min(8000).max(1000000).default(32000),
-}).strict().refine((item) => item.provider !== 'gateway' || Boolean(item.model), 'Gateway models need a provider/model identifier.')
+  routing: z.object({ costTier: z.enum(['low','medium','high']), allowedModels: z.array(exactModel).min(1).max(12) }).strict().optional(),
+}).strict().superRefine((item, ctx) => {
+  if (['gateway','openrouter'].includes(item.provider) && !item.model) ctx.addIssue({code:'custom',message:'Gateway models need a provider/model identifier.'})
+  if (item.provider === 'openrouter' && !exactModel.safeParse(item.model).success) ctx.addIssue({code:'custom',message:'OpenRouter requires an exact provider/model ID.'})
+  if ((item.model === 'openrouter/auto') !== Boolean(item.routing) || (item.routing && item.provider !== 'openrouter')) ctx.addIssue({code:'custom',message:'Auto needs an explicit routing policy; manual models cannot have one.'})
+  if (item.routing?.allowedModels.some((id) => id.startsWith('openrouter/'))) ctx.addIssue({code:'custom',message:'Auto must select concrete models, not another router.'})
+})
 export type ModelOption = z.infer<typeof modelSchema>
+// Verified against OpenRouter's public tool-capability catalog on 2026-11-25.
+const manualDefaults = [
+  {id:'haiku',label:'Claude Haiku 5.5',provider:'openrouter',model:'anthropic/claude-haiku-5.5'},
+  {id:'sol',label:'GPT-6.2 Sol',provider:'openrouter',model:'openai/gpt-6.2-sol'},
+  {id:'sonnet',label:'Claude Sonnet 5.5',provider:'openrouter',model:'anthropic/claude-sonnet-5.5'},
+]
 export function modelOptions(): ModelOption[] {
   const configured = process.env.WORKBENCH_MODELS
   const options = z.array(modelSchema).min(1).max(12).parse(configured ? JSON.parse(configured) : [
-    { id: 'openai', label: 'OpenAI default', provider: 'openai', model: process.env.AI_PROVIDER !== 'anthropic' && process.env.AI_PROVIDER !== 'gateway' ? process.env.CHAT_MODEL || undefined : undefined },
-    { id: 'anthropic', label: 'Anthropic default', provider: 'anthropic', model: process.env.AI_PROVIDER === 'anthropic' ? process.env.CHAT_MODEL || undefined : undefined },
-    ...(process.env.AI_PROVIDER === 'gateway' && process.env.CHAT_MODEL ? [{ id: 'gateway', label: 'Gateway model', provider: 'gateway', model: process.env.CHAT_MODEL }] : []),
+    ...[['auto','Auto · Balanced','medium'],['auto-economy','Auto · Economy','low'],['auto-quality','Auto · Quality','high']].map(([id,label,costTier]) => ({id,label,provider:'openrouter',model:'openrouter/auto',routing:{costTier,allowedModels:manualDefaults.map((option) => option.model)}})),
+    ...manualDefaults,
   ])
   if (new Set(options.map((option) => option.id)).size !== options.length) throw new Error('WORKBENCH_MODELS IDs must be unique.')
+  const manualModels = new Set(options.filter((option) => option.provider === 'openrouter' && !option.routing).map((option) => option.model))
+  if (options.some((option) => option.routing?.allowedModels.some((id) => !manualModels.has(id)))) throw new Error('Every Auto candidate must also appear as a manual OpenRouter model.')
   return options
 }
-export function modelAvailable(option: ModelOption) { return Boolean(process.env[option.provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : option.provider === 'gateway' ? 'AI_GATEWAY_API_KEY' : 'OPENAI_API_KEY']) }
+export function modelAvailable(option: ModelOption) { const key = process.env[option.provider === 'openrouter' ? 'OPENROUTER_API_KEY' : option.provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : option.provider === 'gateway' ? 'AI_GATEWAY_API_KEY' : 'OPENAI_API_KEY']?.trim(); return Boolean(key && !key.startsWith('replace-')) }
 export function defaultModel() {
   const options = modelOptions()
   return options.find((option) => option.id === process.env.DEFAULT_MODEL && modelAvailable(option)) ?? options.find(modelAvailable) ?? options[0]

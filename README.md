@@ -56,6 +56,8 @@ All 52 components have compiling examples, live previews, readable source and ge
 
 The [Workbench](apps/workbench/README.md) is a separate owner workspace for building settings, form and dashboard drafts. It combines streaming conversations, a server-configured model selector, eight typed tools, versioned documentation retrieval, editable previews, revision restore and compiling React exports. It consumes the real Rillmark package; provider code stays out of the library.
 
+One server-side OpenRouter key supplies chat and embeddings. Choose a specific model or Auto with Economy, Balanced or Quality preferences restricted to an explicit allowlist. Run details expose the reported response model, tokens, duration and chat cost. Embeddings keep a fixed model identity so switching chat models does not invalidate the index.
+
 Use [the deployment guide](deploy/workbench/README.md) for a standalone Contabo Docker Compose stack and GitHub Actions pipeline. This does not modify the existing Kubernetes deployment. Live-provider evaluation and production deployment remain release gates, not completed claims.
 
 The original [vector identity](brand/README.md) includes an editable symbol, custom wordmark and illustration family, generated with local Python and exported through Inkscape.

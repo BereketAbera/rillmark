@@ -23,11 +23,11 @@ img.brand-mark { padding: 0; background: none; border-radius: 0; flex-shrink: 0;
 .new-conversation { width: 100%; justify-content: flex-start; font-size: 12px; background: #f8f7f1; box-shadow: none; border-color: #d6d9cd; }
 .sidebar-section { flex: 1; overflow-y: auto; margin-top: 32px; }
 .sidebar-section > p { padding: 0 8px 12px; }
-.sidebar nav { display: grid; gap: 4px; }
+.sidebar nav { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
 .sidebar nav button { min-height: 44px; padding: 10px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 12px; color: var(--wb-muted); border: 0; background: transparent; border-radius: 8px; }
 .sidebar nav button.selected { color: #2b5037; background: #e0e5d8; }
 .sidebar nav button:hover { background: #e4e7dd; }
-.sidebar nav button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sidebar nav button span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sidebar nav svg { flex-shrink: 0; }
 .history-empty { padding: 0 9px; font-size: 12px; color: var(--wb-muted); line-height: 1.8; max-width: 150px; }
 .sidebar-footer { border-top: 1px solid #d9ddcf; padding-top: 15px; }
@@ -170,3 +170,14 @@ img.brand-mark { padding: 0; background: none; border-radius: 0; flex-shrink: 0;
 @media (max-width: 1100px) { .app-shell { grid-template-columns: 180px minmax(0,1fr); }.sidebar { padding: 22px 12px; }.brand { font-size: 22px; }.work-area { grid-template-columns: minmax(300px,1fr) minmax(320px,1fr); }.workspace-header { padding: 20px; }.workspace-header h1 small { display: none; }.workspace-header h1 span { display: none; }.transcript { padding: 24px 18px; }.composer-area { padding-left: 14px; padding-right: 14px; }.panel-heading { padding: 20px; }.canvas-empty { margin: 0 14px 14px; }.canvas-tabs { padding: 0 12px 15px; }.panel-heading h2 { font-size: 18px; } }
 @media (max-width: 850px) { .app-shell { display: block; height: auto; min-height: 100dvh; }.sidebar { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #dce1d0; }.brand { margin: 0; font-size: 20px; }.brand-mark { height: 34px; width: 32px; font-size: 22px; }.sidebar-section { grid-column: 1 / -1; margin-top: 0; max-height: 90px; }.sidebar-section > .eyebrow { display: none; }.sidebar nav { display: flex; overflow-x: auto; }.sidebar nav button { min-width: 140px; max-width: 190px; }.history-empty { max-width: none; padding: 0; }.sidebar-footer { display: none; }.workspace-header { height: 75px; }.work-area { grid-template-columns: minmax(0,1fr); }.chat-panel { border-right: 0; min-height: 650px; height: 78dvh; }.draft-panel { min-height: 650px; border-top: 1px solid #dce1d0; }.canvas-empty { min-height: 480px; }.frame-wrap iframe { min-height: 590px; }.welcome { max-width: 470px; width: 100%; }.welcome h2 { font-size: 30px; }.welcome-mark { margin-bottom: 18px; }.welcome > p:not(.eyebrow) { max-width: none; }.suggestions { margin-top: 20px; }.sidebar .new-conversation { font-size: 11px; }.panel-heading h2 { font-size: 22px; }.composer-area textarea { font-size: 16px; }.composer-area button[type=submit] { min-height: 44px; height: 44px; }.composer-note { font-size: 10px; }.connection-status { font-size: 9px; }.draft-editor input,.draft-editor textarea,.draft-editor select { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto!important; transition: none!important; animation: none!important; } }
+.model-hint { margin: -4px 0 10px; color: var(--wb-muted); font-size: 11px; line-height: 1.5; }
+.run-details { margin-bottom: 12px; font-size: 12px; color: var(--wb-muted); }
+.run-details summary { cursor: pointer; padding: 6px 0; }
+.run-details summary span { margin-left: 6px; }
+.run-details > p { margin: 6px 0; line-height: 1.5; }
+.run-details ol { list-style: none; padding: 0; max-height: 240px; overflow-y: auto; }
+.run-details li { padding: 12px; border: 1px solid #dedfd5; border-radius: 10px; margin-bottom: 8px; }
+.run-heading { display: flex; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; }
+.run-details dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.run-details dt { font-size: 10px; text-transform: uppercase; }
+.run-details dd { margin: 3px 0 0; }

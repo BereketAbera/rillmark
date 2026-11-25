@@ -9,6 +9,6 @@ export default defineConfig({
     WORKBENCH_TEST_AGENT: '1', WORKBENCH_DATA_DIR: path.resolve('data'),
     APP_ORIGIN: url, DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'postgres://workbench:local-workbench-development@127.0.0.1:54329/workbench_test',
     SESSION_SECRET: 'only-for-tests-secret-with-more-than-32-characters', WORKBENCH_PASSWORD: 'only-for-tests-password',
-    OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '', AI_GATEWAY_API_KEY: '', WORKBENCH_MODELS: '',
+    OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '', AI_GATEWAY_API_KEY: '', OPENROUTER_API_KEY: '', WORKBENCH_MODELS: '', DEFAULT_MODEL:'auto', EMBEDDING_PROVIDER:'openrouter', EMBEDDING_MODEL:'openai/text-embedding-3-small',
   } },
 })

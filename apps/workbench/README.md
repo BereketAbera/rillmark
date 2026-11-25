@@ -26,22 +26,41 @@ npm run dev
 
 Open `http://localhost:5180` and sign in. Without model credentials, the app explicitly runs in **Explore mode**: manual screens, export and keyword search still work. `npm run index` adds embeddings when configured. The small corpus uses exact pgvector distance scans and a PostgreSQL full-text index; an ANN index is unnecessary at this size.
 
-## Choose several models
+## OpenRouter: one key, automatic or manual selection
 
-Set server-side keys for the providers you use. `WORKBENCH_MODELS` is a JSON allowlist of up to 12 choices:
+Set `OPENROUTER_API_KEY` in the uncommitted server `.env`. Use an OpenRouter key with a spending limit and available credits. The same key supplies chat and embeddings; no Vercel hosting or separate provider keys are required. `npm run check:models` verifies the public catalog and tool/context capabilities without making an inference request or sending the key.
+
+The default selector has six choices:
+
+- **Auto · Balanced** (the default), **Auto · Economy**, and **Auto · Quality** call `openrouter/auto`, using `medium`, `low`, and `high` cost preferences respectively.
+- **Claude Haiku 5.5**, **GPT-6.2 Sol**, and **Claude Sonnet 5.5** select exact model IDs. These were checked against OpenRouter's catalog on 2026-11-25; account access and live behavior still require verification.
+
+Auto is restricted to those three concrete models. Its cost preference is not a dollar ceiling; configure the key's spending limit in OpenRouter. Requests cap output at 4096 tokens and retain the existing model-call/session limits. Both Auto and manual models use the official `@openrouter/ai-sdk-provider` adapter.
+
+`WORKBENCH_MODELS` replaces the defaults with up to 12 server-controlled choices. For example:
 
 ```json
 [
-  {"id":"fast","label":"Fast","provider":"openai","model":"YOUR_PROVIDER_MODEL_ID","contextWindowTokens":32000},
-  {"id":"careful","label":"Careful","provider":"anthropic","model":"YOUR_PROVIDER_MODEL_ID","contextWindowTokens":64000}
+  {"id":"auto","label":"Auto · Balanced","provider":"openrouter","model":"openrouter/auto","routing":{"costTier":"medium","allowedModels":["anthropic/claude-haiku-5.5","openai/gpt-6.2-sol"]}},
+  {"id":"haiku","label":"Claude Haiku 5.5","provider":"openrouter","model":"anthropic/claude-haiku-5.5"},
+  {"id":"sol","label":"GPT-6.2 Sol","provider":"openrouter","model":"openai/gpt-6.2-sol"}
 ]
 ```
 
-Replace the example IDs with exact, tool-capable models available to your account. Supported providers are `openai`, `anthropic`, and `gateway`; a gateway model uses its `provider/model` identifier and `AI_GATEWAY_API_KEY`. Set `DEFAULT_MODEL` to an allowlist ID. Unconfigured choices are disabled. If the allowlist is omitted, the installed eve helpers supply OpenAI and Anthropic defaults; pin explicit model IDs for production.
+Every Auto candidate must appear as a manual OpenRouter choice; wildcards and nested routers are rejected. `contextWindowTokens` defaults to a conservative 32000 and must fit every candidate. Set `DEFAULT_MODEL` to an allowlist ID. The client can only choose an ID, never supply credentials, an endpoint or routing rules. Existing `openai`, `anthropic`, and `gateway` choices remain available through an explicit allowlist and their respective server keys. The old `AI_PROVIDER`/`CHAT_MODEL` default shortcuts are replaced by this list.
 
-The selector saves a preference per conversation. The first model call records that turn's full selection in PostgreSQL, and eve memoizes it for subsequent calls. Switching affects the next turn, including after process restarts. Removing credentials can still fail an in-flight provider request. Historical model identities and token usage remain in the session event stream.
+The preference and full routing policy are saved per turn, so changing a selection affects the next turn. **Auto can select a different concrete model for each model call within a turn.** Run details show the actual response model, provider when reported, input/output tokens, duration and reported cost for each call. Chat costs exclude indexing and query embeddings. Missing usage is displayed as “Not reported”, not zero. A process interrupted mid-call can leave a “running” record; this metadata is an operational aid, not the billing ledger. OpenRouter's usage dashboard is authoritative. Only metadata is stored in this table; prompts, response bodies and credentials are excluded. The legacy native provider options do not populate OpenRouter run details.
 
-Embeddings are configured independently with `EMBEDDING_PROVIDER=openai|gateway` and `EMBEDDING_MODEL` (default `text-embedding-3-small`). Anthropic chat can use OpenAI embeddings. Changing the embedding model requires reindexing; mismatched vectors are not queried together.
+RAG uses `EMBEDDING_PROVIDER=openrouter` with the fixed `EMBEDDING_MODEL=openai/text-embedding-3-small`. Re-run `npm run index` with the key configured to create the vectors. Changing the embedding model requires reindexing; vectors from different identities are never combined. Explicit OpenAI and Vercel Gateway embedding configurations remain supported.
+
+### When the key is ready
+
+1. Save it as `OPENROUTER_API_KEY` in `apps/workbench/.env` (or the deployment environment), without sharing it in chat.
+2. Run `npm run check:models`, `npm run db:migrate` and `npm run index`.
+3. Stop the fixture preview and restart with `WORKBENCH_TEST_AGENT` unset. An inherited environment value takes precedence over `.env`; the existing preview deliberately has empty provider keys.
+4. Run `RUN_LIVE_EVALS=1 npm run eval:live`. It makes billable calls to all configured choices and records actual model IDs, reported costs, citations and draft outcomes. Compare Auto with manual choices; inspect the answers before making quality claims.
+
+Official references: [Auto Router](https://openrouter.ai/docs/guides/routing/routers/auto-router), [AI SDK integration](https://openrouter.ai/docs/guides/community/vercel-ai-sdk), [embeddings](https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request).
 
 ## What the AI can do
 

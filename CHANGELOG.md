@@ -5,6 +5,7 @@
 - Fix Combobox cancelled reset, external form association and IME handling; normalize non-finite Progress and Pagination values.
 - Add experimental Conversation/Message, ChatComposer, ToolCall and SourceCitation modules with compiling docs and interaction coverage.
 - Add a separate AI Workbench with a model allowlist, persistent chat, typed draft tools, versioned retrieval, preview/edit/restore and deterministic React export.
+- Default Workbench to one server-side OpenRouter key for chat and fixed-model embeddings, with bounded Auto policies, manual model selection and provider-reported usage details. Add adapter, routing, persistence and browser regression checks without paid inference.
 - Add a standalone Docker Compose deployment, GitHub Actions workflow, container persistence smoke test and recovery scripts. Live-provider and host verification remain pending.
 - Introduce original SVG branding, illustrations and reproducible local Python/Inkscape tooling.
 - Make automated browser checks headless by default; add hydration and production contract regressions.

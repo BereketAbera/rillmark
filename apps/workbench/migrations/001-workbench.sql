@@ -21,4 +21,6 @@ ALTER TABLE wb_sources ADD COLUMN IF NOT EXISTS active boolean NOT NULL DEFAULT 
 CREATE TABLE IF NOT EXISTS wb_index_state (singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), snapshot text NOT NULL, indexed_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS wb_run_events (session_id text NOT NULL, turn_id text NOT NULL, event_id text PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS wb_turn_models (session_id text NOT NULL, turn_id text NOT NULL, selection jsonb NOT NULL, PRIMARY KEY(session_id,turn_id));
+CREATE TABLE IF NOT EXISTS wb_model_calls (id text PRIMARY KEY,session_id text NOT NULL,payload jsonb NOT NULL,started_at timestamptz NOT NULL);
+CREATE INDEX IF NOT EXISTS wb_model_calls_session ON wb_model_calls(session_id,started_at DESC);
 COMMIT;

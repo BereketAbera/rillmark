@@ -10,13 +10,17 @@ import { Button } from 'rillmark/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from 'rillmark/dialog'
 import { DraftPanel, type DraftState } from './DraftPanel'
 import { Markdown } from './Markdown'
+import { RunDetails } from './RunDetails'
+import type { ModelCall } from '../lib/model-calls'
 import { api, errorMessage, type Citation, type SearchResult, type ServiceStatus } from './api'
 
 const emptyDraft: DraftState = { current: null, history: [] }
 export function Chat({ initialSession, status: service, refreshSessions, onActive, onBusy }: { initialSession?: string; status: ServiceStatus; refreshSessions: () => void; onActive: (id: string) => void; onBusy: (busy: boolean) => void }) {
   const [message, setMessage] = useState('')
   const [modelId, setModelId] = useState(service.defaultModel)
+  const [loadingModel, setLoadingModel] = useState(Boolean(initialSession))
   const [switchingModel, setSwitchingModel] = useState(false)
+  const [runs, setRuns] = useState<ModelCall[]>([])
   const [error, setError] = useState('')
   const [draft, setDraft] = useState<DraftState>(emptyDraft)
   const [source, setSource] = useState<Citation>()
@@ -37,22 +41,34 @@ export function Chat({ initialSession, status: service, refreshSessions, onActiv
     if (!id) return
     draftRequest.current?.abort()
     const controller = new AbortController(); draftRequest.current = controller
-    try { setDraft(await api<DraftState>(`drafts/${id}`, undefined, controller.signal)); refreshSessions() }
+    try {
+      await Promise.all([
+        api<DraftState>(`drafts/${id}`, undefined, controller.signal).then(setDraft),
+        api<ModelCall[]>(`sessions/${id}/runs`,undefined,controller.signal).then(setRuns),
+      ])
+      refreshSessions()
+    }
     catch (error) { if (!controller.signal.aborted) setError(errorMessage(error)) }
   }
   const agent = useEveAgent({ initialSession: initialSession ? { sessionId: initialSession, streamIndex: 0 } : undefined, resume: Boolean(initialSession), onSessionChange: (session) => {
     if (session) { sessionRef.current = session.sessionId; onActive(session.sessionId) }
-  }, onFinish: () => { void refreshDraft() }, onEvent: (event) => { if (event.type === 'call.settled') void refreshDraft() } })
+  }, onFinish: () => { void refreshDraft() }, onEvent: (event) => { if (event.type === 'call.settled' || event.type === 'model.settled') void refreshDraft() } })
   const busy = agent.status !== 'idle'
   const turnActive = Boolean(activeTurn(agent.view))
   useEffect(() => { onBusy(busy || turnActive) }, [busy, turnActive, onBusy])
   useEffect(() => {
+    // Transcript replay refreshes the draft; it must not cancel the saved-model lookup.
+    const modelRequest = new AbortController()
     if (initialSession) {
       const controller = new AbortController(); draftRequest.current = controller
       api<DraftState>(`drafts/${initialSession}`, undefined, controller.signal).then(setDraft).catch((error) => { if (!controller.signal.aborted) setError(errorMessage(error)) })
-      api<{ modelId: string }>(`sessions/${initialSession}/model`, undefined, controller.signal).then((value) => setModelId(value.modelId)).catch((error) => { if (!controller.signal.aborted) setError(errorMessage(error)) })
+      api<{ modelId: string }>(`sessions/${initialSession}/model`, undefined, modelRequest.signal)
+        .then((value) => setModelId(value.modelId))
+        .catch((error) => { if (!modelRequest.signal.aborted) setError(errorMessage(error)) })
+        .finally(() => { if (!modelRequest.signal.aborted) setLoadingModel(false) })
+      api<ModelCall[]>(`sessions/${initialSession}/runs`,undefined,controller.signal).then(setRuns).catch((error) => { if (!controller.signal.aborted) setError(errorMessage(error)) })
     }
-    return () => { draftRequest.current?.abort(); sourceRequest.current?.abort() }
+    return () => { modelRequest.abort(); draftRequest.current?.abort(); sourceRequest.current?.abort() }
   }, [initialSession])
   useEffect(() => { if (nearEndRef.current && transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight }, [agent.messages])
   async function send(text: string) {
@@ -85,17 +101,19 @@ export function Chat({ initialSession, status: service, refreshSessions, onActiv
       <div className="panel-switch"><button aria-pressed={leftTab === 'chat'} onClick={() => setLeftTab('chat')}><Sparkles size={15} /> Assistant</button><button aria-pressed={leftTab === 'sources'} onClick={() => setLeftTab('sources')}><BookOpen size={15} /> Sources <span>{service.sources.count}</span></button></div>
       {leftTab === 'chat' ? <>
         <div className="transcript" ref={transcript} onScroll={(event) => { const el = event.currentTarget; const close = el.scrollHeight - el.scrollTop - el.clientHeight < 90; nearEndRef.current = close; setNearEnd(close) }}>
-          {agent.messages.length === 0 && <div className="welcome"><img className="welcome-logo" src="/brand/mark.svg" alt="" width="55" height="55" /><p className="eyebrow">RILLMARK, WITH YOU</p><h2>From a thought<br />to a thoughtful interface.</h2><p>Explore the system, build a screen, and understand the decisions along the way.</p><div className="suggestions">{['Build a workspace settings screen with email and notification preferences.', 'When should I use a Select instead of a Combobox?', 'Create a project dashboard with three summary metrics.'].map((text) => <button key={text} disabled={!service.configured || busy} onClick={() => void send(text)}>{text}<ArrowUpRight size={16} /></button>)}</div></div>}
+          {agent.messages.length === 0 && <div className="welcome"><img className="welcome-logo" src="/brand/mark.svg" alt="" width="55" height="55" /><p className="eyebrow">RILLMARK, WITH YOU</p><h2>From a thought<br />to a thoughtful interface.</h2><p>Explore the system, build a screen, and understand the decisions along the way.</p><div className="suggestions">{['Build a workspace settings screen with email and notification preferences.', 'When should I use a Select instead of a Combobox?', 'Create a project dashboard with three summary metrics.'].map((text) => <button key={text} disabled={!service.configured || busy || loadingModel} onClick={() => void send(text)}>{text}<ArrowUpRight size={16} /></button>)}</div></div>}
           <Conversation>{agent.messages.map((item) => <Message key={item.id} author={item.role === 'user' ? 'You' : 'Rillmark'} tone={item.role} className="chat-message">
             {item.parts.map((part, index) => part.type === 'text' ? <Markdown key={part.id ?? index} openSource={(id) => void openSource(id)}>{part.text}</Markdown> : part.type === 'tool' ? <ToolActivity key={part.callId} part={part} openSource={(id) => void openSource(id)} /> : part.type === 'interaction' && part.status === 'open' ? <p key={index} className="attention">This conversation needs attention or has reached its usage budget. Stop this turn and start a new conversation to continue.</p> : null)}
             {item.metadata?.status === 'failed' && <p className="error-text">Message was not accepted. Your text is kept in the composer.</p>}
           </Message>)}</Conversation>
         </div>
         {!nearEnd && <Button className="jump-button" variant="outline" onClick={() => { nearEndRef.current = true; transcript.current?.scrollTo({ top: transcript.current.scrollHeight }); setNearEnd(true) }}><ArrowDown size={14} /> Latest message</Button>}
-        <div className="composer-area"><div role="status" aria-live="polite" className="turn-status">{agent.status === 'resuming' ? 'Restoring conversation…' : busy ? 'Working on your request…' : turnActive ? 'Waiting for your input.' : 'Ready when you are.'}</div>
+        <div className="composer-area"><div role="status" aria-live="polite" className="turn-status">{agent.status === 'resuming' || loadingModel ? 'Restoring conversation…' : busy ? 'Working on your request…' : turnActive ? 'Waiting for your input.' : 'Ready when you are.'}</div>
           {!service.configured && <p className="setup-notice">Chat needs a server-side model API key. You can still explore the sources and create screens manually.</p>}
-          <label className="model-picker">Model<select value={modelId} disabled={busy || turnActive || switchingModel || service.provider === 'fixture'} onChange={(event) => void switchModel(event.target.value)}>{service.models.map((model) => <option key={model.id} value={model.id} disabled={!model.available}>{model.label}{model.available ? '' : ' · Not configured'}</option>)}</select></label>
-          <ChatComposer value={message} onValueChange={setMessage} onSend={(text) => void send(text)} disabled={!service.configured || agent.status === 'resuming' || switchingModel} busy={busy || turnActive} onStop={() => void agent.cancel().catch((error) => setError(errorMessage(error)))} placeholder="Describe a screen, or ask about Rillmark…" sendLabel="Send" />
+          <RunDetails calls={runs} fixture={service.provider === 'fixture'} />
+          <label className="model-picker">Model<select value={modelId} disabled={busy || turnActive || switchingModel || loadingModel} onChange={(event) => void switchModel(event.target.value)}>{!service.models.some((model) => model.id === modelId) && <option value={modelId} disabled>Unavailable model · choose another</option>}{service.models.map((model) => <option key={model.id} value={model.id} disabled={!model.available}>{model.label}{model.available ? '' : ' · Not configured'}</option>)}</select></label>
+          <p className="model-hint">{service.models.find((model) => model.id === modelId)?.automatic ? 'Auto selects from approved models for each call. Cost preference is not a spending cap.' : 'Your selected model stays fixed for this turn.'}</p>
+          <ChatComposer value={message} onValueChange={setMessage} onSend={(text) => void send(text)} disabled={!service.configured || agent.status === 'resuming' || switchingModel || loadingModel} busy={busy || turnActive} onStop={() => void agent.cancel().catch((error) => setError(errorMessage(error)))} placeholder="Describe a screen, or ask about Rillmark…" sendLabel="Send" />
           {(error || agent.error) && <div role="alert" className="error-banner"><p>{error || errorMessage(agent.error)}</p><Button variant="ghost" onClick={() => { setError(''); void agent.resume().catch((error) => setError(errorMessage(error))) }}>Reconnect</Button></div>}
           <p className="composer-note">Review generated screens. Sources and tool results stay visible.</p>
         </div>

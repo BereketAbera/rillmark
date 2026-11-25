@@ -2,9 +2,18 @@ import { embed, embedMany } from 'ai'
 import { openai } from '@ai-sdk/openai'
 import { database } from './database'
 import { readData, type Source } from './corpus'
+import { openRouterClient } from './openrouter'
+import { z } from 'zod'
 
 export function embeddingConfiguration() {
-  const gateway = process.env.EMBEDDING_PROVIDER === 'gateway'
+  const provider = z.enum(['openrouter','openai','gateway']).parse(process.env.EMBEDDING_PROVIDER ?? 'openrouter')
+  if (provider === 'openrouter') {
+    const id = process.env.EMBEDDING_MODEL ?? 'openai/text-embedding-3-small'
+    if (!/^[a-z0-9._-]+\/[a-zA-Z0-9._:-]+$/.test(id) || id.startsWith('openrouter/')) throw new Error('Use a fixed provider/model ID for OpenRouter embeddings.')
+    const key=process.env.OPENROUTER_API_KEY?.trim()
+    return {configured:Boolean(key && !key.startsWith('replace-')),identity:`openrouter:${id}`,model:openRouterClient().textEmbeddingModel(id)}
+  }
+  const gateway = provider === 'gateway'
   const configured = gateway ? Boolean(process.env.AI_GATEWAY_API_KEY) : Boolean(process.env.OPENAI_API_KEY)
   const id = process.env.EMBEDDING_MODEL ?? 'text-embedding-3-small'
   return { configured, identity: `${gateway ? 'gateway' : 'openai'}:${id}`, model: gateway ? `openai/${id}` : openai.embedding(id) }
