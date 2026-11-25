@@ -1,0 +1,3 @@
+import { defineTool } from 'eve/tools'
+import { z } from 'zod'
+export default defineTool({ description: 'Export the current validated draft as React source using real Rillmark imports. Does not execute code or publish files.', inputSchema: z.object({}).strict(), async execute(_input, ctx) { const { getDraft } = await import('../../lib/database'); const { exportReact } = await import('../../lib/draft'); const current = await getDraft(ctx.session.id); return current ? { revision: current.revision, filename: 'GeneratedScreen.tsx', code: exportReact(current.draft) } : { error: 'Create a draft first.' } } })

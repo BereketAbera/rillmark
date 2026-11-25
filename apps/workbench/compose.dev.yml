@@ -1,0 +1,17 @@
+name: rillmark-workbench-dev
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: workbench
+      POSTGRES_USER: workbench
+      POSTGRES_PASSWORD: local-workbench-development
+    ports: ['127.0.0.1:54329:5432']
+    volumes: [workbench_dev_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workbench -d workbench']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  workbench_dev_db:

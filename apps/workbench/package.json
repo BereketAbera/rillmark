@@ -1,0 +1,48 @@
+{
+  "name": "@rillmark/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env node_modules/vite/bin/vite.js",
+    "prepare:data": "node --import tsx scripts/prepare-corpus.ts",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx scripts/migrate.ts",
+    "index": "node --env-file-if-exists=.env --import tsx scripts/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "test:e2e": "playwright test",
+    "build": "npm run prepare:data && npm run typecheck && vite build && eve build",
+    "start": "node --env-file-if-exists=.env node_modules/eve/bin/eve.js start --host 0.0.0.0",
+    "test:export": "node --import tsx scripts/test-export.ts",
+    "eval:live": "node --env-file-if-exists=.env --import tsx scripts/evaluate-live.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.123",
+    "@fontsource/dm-sans": "5.3.0",
+    "ai": "7.0.181",
+    "eve": "1.5.0",
+    "lucide-react": "1.67.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rillmark": "file:../../packages/rillmark",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.10",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

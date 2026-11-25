@@ -1,0 +1,133 @@
+name: Workbench
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workbench-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+        env:
+          POSTGRES_USER: workbench
+          POSTGRES_PASSWORD: local-workbench-development
+          POSTGRES_DB: workbench_test
+        ports: ['54329:5432']
+        options: --health-cmd "pg_isready -U workbench -d workbench_test" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://workbench:local-workbench-development@127.0.0.1:54329/workbench_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with: { node-version: 24, cache: npm, cache-dependency-path: 'apps/workbench/package-lock.json' }
+      - run: npm ci && npm run check && npm run build && npm run package:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:package && npm run test:e2e
+      - run: npm ci && npm run prepare:data && npm run typecheck && npm test && npm run test:export
+        working-directory: apps/workbench
+      - run: npm audit --omit=dev --audit-level=low
+        working-directory: apps/workbench
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/workbench
+      - run: npm run test:e2e
+        working-directory: apps/workbench
+      - run: npm run build
+        working-directory: apps/workbench
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: workbench-verification
+          path: |
+            apps/workbench/test-results/
+            apps/workbench/playwright-report/
+          retention-days: 7
+  images:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      app: ${{ steps.publish.outputs.app }}
+      web: ${{ steps.publish.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with: { node-version: 24 }
+      - run: |
+          docker build -f deploy/workbench/Dockerfile --target app -t rillmark-workbench:ci .
+          docker build -f deploy/workbench/Dockerfile --target web -t rillmark-workbench-web:ci .
+          node scripts/smoke-workbench.mjs rillmark-workbench:ci rillmark-workbench-web:ci
+      - name: Scan both runtime images before publishing
+        env:
+          TRIVY_URL: https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz
+          TRIVY_SHA256: c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy"
+          curl -fsSL --retry 8 --retry-connrefused -o "$RUNNER_TEMP/trivy.tar.gz" "$TRIVY_URL"
+          echo "$TRIVY_SHA256  $RUNNER_TEMP/trivy.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/trivy" trivy
+          for image in rillmark-workbench:ci rillmark-workbench-web:ci; do
+            "$RUNNER_TEMP/trivy/trivy" image --image-src docker --scanners vuln --timeout 10m --no-progress --exit-code 0 "$image"
+            "$RUNNER_TEMP/trivy/trivy" image --image-src docker --scanners vuln --timeout 10m --no-progress --skip-db-update --severity CRITICAL --ignore-unfixed --exit-code 1 "$image"
+          done
+      - id: publish
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'BereketAbera/rillmark'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ACTOR: ${{ github.actor }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GH_ACTOR" --password-stdin
+          for suffix in '' '-web'; do
+            image="ghcr.io/bereketabera/rillmark-workbench${suffix}"
+            docker tag "rillmark-workbench${suffix}:ci" "$image:$GITHUB_SHA"
+            docker push "$image:$GITHUB_SHA"
+            digest="$(docker image inspect "$image:$GITHUB_SHA" --format '{{index .RepoDigests 0}}')"
+            key=app
+            if test -n "$suffix"; then key=web; fi
+            printf '%s=%s\n' "$key" "$digest" >> "$GITHUB_OUTPUT"
+            printf '%s: `%s`\n' "$key" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          done
+  deploy:
+    needs: images
+    if: github.ref == 'refs/heads/main' && github.repository == 'BereketAbera/rillmark' && vars.WORKBENCH_DEPLOY_ENABLED == 'true'
+    environment: workbench-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: Deploy verified images to the standalone host
+        env:
+          SSH_KEY: ${{ secrets.WORKBENCH_SSH_KEY }}
+          SSH_HOST: ${{ secrets.WORKBENCH_SSH_HOST }}
+          SSH_USER: ${{ secrets.WORKBENCH_SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.WORKBENCH_SSH_KNOWN_HOSTS }}
+          APP_IMAGE: ${{ needs.images.outputs.app }}
+          WEB_IMAGE: ${{ needs.images.outputs.web }}
+        run: |
+          set -euo pipefail
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ ]] && [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/workbench
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/workbench' EXIT
+          scp -i ~/.ssh/workbench -o StrictHostKeyChecking=yes deploy/workbench/{compose.yml,release.sh,backup.sh,restore.sh} "$SSH_USER@$SSH_HOST:/opt/rillmark-workbench/"
+          ssh -i ~/.ssh/workbench -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" bash -s -- "$APP_IMAGE" "$WEB_IMAGE" <<'REMOTE'
+          set -euo pipefail
+          cd /opt/rillmark-workbench
+          chmod 700 release.sh backup.sh restore.sh
+          ./release.sh "$1" "$2"
+          REMOTE

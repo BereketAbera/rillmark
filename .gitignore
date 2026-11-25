@@ -10,3 +10,14 @@ playwright-report/
 .env*
 !.env.example
 /packages/rillmark/skills/
+apps/workbench/.eve/
+apps/workbench/.output/
+apps/workbench/.vercel/
+apps/workbench/data/
+apps/workbench/tests/fixture/.eve/
+apps/workbench/tests/fixture/.output/
+deploy/workbench/backups/
+deploy/workbench/release*.env
+deploy/workbench/.release.lock
+apps/workbench/.export-test-*/
+brand/exports/

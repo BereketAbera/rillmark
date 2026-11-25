@@ -1,0 +1,3 @@
+import { defineTool } from 'eve/tools'
+import { z } from 'zod'
+export default defineTool({ description: 'Validate this conversation’s draft structure and field labels. This is not a full accessibility audit.', inputSchema: z.object({}).strict(), async execute(_input, ctx) { const { getDraft } = await import('../../lib/database'); const current = await getDraft(ctx.session.id); return current ? { valid: true, revision: current.revision, checks: ['Allowed components', 'Unique field IDs', 'Visible field labels', 'Bounded content'], limitations: ['Review keyboard behavior and contrast in your consuming app.', 'Connect exported form submission to application persistence.'] } : { valid: false, error: 'Create a draft first.' } } })

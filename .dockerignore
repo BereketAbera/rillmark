@@ -3,6 +3,15 @@
 .github
 .vercel
 node_modules
+**/node_modules
+**/.eve
+**/.output
+**/.vercel
+**/data
+**/dist
+**/.env*
+**/test-results
+**/playwright-report
 dist
 evidence
 test-results
