@@ -95,11 +95,11 @@ await assert.rejects(fs.access(path.join(app, 'node_modules/tailwindcss')), 'The
 const reactPaths = run('npm', ['ls', 'react', '--all', '--parseable'], app, true).trim().split('\n').filter((entry) => entry.endsWith('/node_modules/react'))
 assert.equal(new Set(await Promise.all(reactPaths.map((entry) => fs.realpath(entry)))).size, 1, 'React must be a single shared peer, not bundled or duplicated')
 run('node', ['--input-type=module', '-e', `import assert from 'node:assert/strict'; import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Button as RootButton } from 'rillmark'; import { Button } from 'rillmark/button'; assert.equal(RootButton, Button); assert.match(renderToString(createElement(Button, null, 'Package ready')), /Package ready/); console.log('Node ESM imports and server rendering passed.');`])
-run('node', ['--input-type=module', '-e', `const names = ${JSON.stringify(componentNames)}; for (const name of names) { const module = await import('rillmark/' + name); if (!Object.keys(module).length) throw new Error('Empty subpath: ' + name); } console.log(names.length + ' published component subpaths resolve.');`])
+run('node', ['--input-type=module', '-e', `const names = ${JSON.stringify(componentNames)}; for (const name of names) { const module = await import('rillmark/' + name); if (!Object.keys(module).length) throw new Error('Empty subpath: ' + name); } console.log(names.length + ' packaged component subpaths resolve.');`])
 
 const result = { version: installedManifest.version, source: publishedVersion ? 'public npm registry' : 'local packed artifact', tarball: path.join(artifacts, pack.filename), consumer: app, packageSize: pack.size, unpackedSize: pack.unpackedSize, integrity: pack.integrity, packedFiles: files, react: 'single shared peer', skill: 'Packaged canonical skill installed for Codex and Claude Code', runtimeDependencies: installedManifest.dependencies, modes: [] }
 const channel = process.env.PLAYWRIGHT_CHANNEL || (process.platform === 'darwin' ? 'chrome' : undefined)
-const browser = await chromium.launch({ headless: false, channel })
+const browser = await chromium.launch({ headless: process.env.RILLMARK_HEADED !== '1', channel })
 async function verify(mode) {
   run('npm', ['run', 'build'])
   const port = mode === 'precompiled' ? 5181 : 5182

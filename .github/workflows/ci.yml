@@ -27,10 +27,10 @@ jobs:
       - run: npm run build
       - run: npm audit --omit=dev --audit-level=low
       - run: npx playwright install --with-deps chromium
-      - name: Packed npm consumer and headed interaction checks
-        run: xvfb-run --auto-servernum npm run test:package
-      - name: Headed browser interaction and accessibility checks
-        run: xvfb-run --auto-servernum npm run test:e2e
+      - name: Packed npm consumer and interaction checks
+        run: npm run test:package
+      - name: Headless browser interaction and accessibility checks
+        run: npm run test:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

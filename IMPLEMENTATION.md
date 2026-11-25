@@ -1,5 +1,48 @@
 # Implementation checklist
 
+## 0.3 development / Workbench checkpoint — 2026-11-25
+
+This branch is **0.3.0-dev.0**, unpublished and not deployed. It contains the audited core fixes, four experimental AI component modules (52 total), a functioning owner-only Workbench, a standalone Compose/Actions deployment package, and an original vector identity. It is a verified development candidate, not a claim that every production-readiness gate is complete.
+
+- [x] Reproduce and fix Combobox cancelled resets, external form association and IME handling; normalize non-finite Progress/Pagination inputs.
+- [x] Add Conversation/Message, ChatComposer, ToolCall and SourceCitation with compiling examples and provider-free package exports.
+- [x] Add a real hydration regression for fields, controls and dialogs.
+- [x] Build owner authentication, streaming/persisted conversations, cancellation and a server-only multi-model allowlist. Pin each active turn's selection in PostgreSQL; switching applies to the next turn.
+- [x] Implement eight typed tools, bounded model calls, idempotent draft mutations, optimistic revisions, direct editing, safe previews, restore and compiling TSX exports.
+- [x] Index 229 versioned repository passages; combine PostgreSQL full-text and optional pgvector retrieval, preserve historical citations, cache embeddings and surface provider errors.
+- [x] Add protected Compose app/database/proxy services, resource limits, immutable-image CI/CD, migration locking, release/backup/restore scripts and a container persistence smoke test. No existing cluster was changed.
+- [x] Generate 11 original SVG masters with local Python, named Inkscape layers, a custom symbol/wordmark and related illustrations; export/inspect PNG and PDF proofs with Inkscape 1.4.4; integrate the assets.
+- [x] Use headless automated browsers by default and keep interactive review in the chat's in-app browser, per the user's preference.
+
+### Fresh evidence
+
+Local macOS arm64 / Node 24.13.0; container build uses pinned Node 24.22.2 Alpine. These checks apply to this development tree, not the previously deployed documentation.
+
+| Check | Result / boundary |
+|---|---|
+| `npm run check` | Passed: generation/validation, TypeScript, ESLint and 53 unit tests. |
+| `npm run build` | Passed for static documentation. |
+| `npm run test:package` | Passed against a fresh packed 0.3.0-dev.0 consumer: all 52 subpaths, root imports, declarations, SSR, precompiled CSS and Tailwind paths, six palettes, keyboard, portal styles and 390px reflow. |
+| Core `npm run test:e2e` | 42 passed, headless Chromium; includes 312 component/palette accessibility scans. Final identity/navigation screenshots and targeted checks refreshed separately. No real screen reader/device claim. |
+| Workbench typecheck and unit/integration suite | 11 passed with a dedicated PostgreSQL test database: auth, body bounds, proxy empty requests, safe draft/export, concurrent edits, idempotency, restore, six labeled retrieval queries, archived citations and model pinning. |
+| Hybrid retrieval boundary | Real pgvector queries with synthetic embeddings verify fusion, model filtering, embedding reuse and atomic failure behavior. This does not measure a provider's semantic quality. |
+| `npm run test:export` | All three supported templates compile as strict TSX against Rillmark, including every supported field type and adversarial text. |
+| Workbench browser suite | 2 passed, headless: sign in → search/source dialog → real tool execution → draft → edit/preview → restore → export → reload; plus rejected requests and cancellation. Desktop/mobile and automated WCAG checks passed. Model output is an explicitly labeled fixture. |
+| Docker images and smoke | Both images build; Caddy → production eve service → PostgreSQL works. Verified auth, JSON and zero-byte session creation/cancellation, public callback blocking, migrations, search/export, and draft/prewarmed-session persistence after app restart. Test resources cleaned up. |
+| Production dependency audit | Both npm trees report zero known vulnerabilities on 2026-11-25. Runtime image scanning is wired into CI but has not run on GitHub for this branch. |
+| Deployment config | Compose configuration, YAML syntax and all three shell scripts validate. This is not a host deployment or restore-drill result. |
+| Vector assets | Python validation plus Inkscape PNG/PDF export passed; the identity board and small-size/light/dark marks were visually inspected. |
+
+### Remaining release gates
+
+- [ ] Configure real model and embedding credentials server-side; run `RUN_LIVE_EVALS=1 npm run eval:live` across the intended allowlist. Review answer support, tool decisions, injection resistance, no-answer behavior, latency and spend. Compare lexical versus hybrid retrieval with a larger labeled set.
+- [ ] Provision the intended Contabo host/domain and GitHub environment; run the workflow, image scan, HTTPS check, signed-in provider flow, previous-image rollback and a disposable backup/restore drill. Set off-host backup retention and monitoring.
+- [ ] Complete Firefox/WebKit coverage, reviewed visual comparison baselines, the 52-component API contract matrix, a Next consumer fixture and real Safari/iOS/screen-reader checks. Automated Chromium/axe is useful evidence but not full conformance.
+- [ ] Review/polish experimental AI APIs and approve the documented support/migration policy (`docs/support-policy.md`) before promoting 0.3 to a stable release. Full multi-user authorization, external document uploads, arbitrary code execution and broader layout generation are outside this first owner workspace.
+- [ ] Publish npm artifacts or deploy documentation only as a separate release action; neither was performed here.
+
+The interactive preview uses the explicit test agent and isolated test database, with no hosted model calls. The dev server and database are left running for the in-app preview. See [the prioritized audit](docs/production-readiness-plan.md), [Workbench setup](apps/workbench/README.md), [deployment/recovery](deploy/workbench/README.md) and [vector sources](brand/README.md).
+
 ## Container image (deploy/k3s)
 
 - [x] Serve `dist/`, and nothing of the base image's, from nginx-unprivileged: real 404s under hash routing, directories included, UTF-8 Markdown and TSX, immutable hashed assets, revalidating stable names, and cache and security headers on every response, errors included.

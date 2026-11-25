@@ -12,7 +12,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: deployedSite || 'http://127.0.0.1:5173',
-    headless: false,
+    headless: process.env.RILLMARK_HEADED !== '1',
     channel: process.env.CI ? undefined : 'chrome',
     viewport: { width: 1440, height: 1000 },
     colorScheme: 'light',

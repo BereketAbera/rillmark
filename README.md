@@ -1,10 +1,12 @@
 # Rillmark
 
-**Interfaces with a point of view.** An independent React design system for people and their coding agents, with 48 original components, three coordinated visual presets and five complete examples.
+**Interfaces with a point of view.** An independent React design system for people and their coding agents, with 52 original components, three coordinated visual presets and five complete examples.
 
 **[Live documentation and examples](https://rillmark.vercel.app)** · **[npm 0.2.0](https://www.npmjs.com/package/rillmark)** · **[AI entry point](https://rillmark.vercel.app/llms.txt)** · **[Private repository](https://github.com/BereketAbera/rillmark)**
 
 ![Rillmark documentation](docs/evidence/documentation-light.png)
+
+This checkout is **0.3.0-dev.0**, an unpublished preview. The published 0.2.0 links above describe the earlier 48-component release. See the [audit and prioritized plan](docs/production-readiness-plan.md) and [current implementation evidence](IMPLEMENTATION.md).
 
 ## Install
 
@@ -46,8 +48,17 @@ This registers component classes for scanning and provides semantic utilities. S
 | Overlays | Dialog, AlertDialog, Sheet, Popover, Tooltip, DropdownMenu, ContextMenu, HoverCard, Command |
 | Feedback/display | Alert, Toast, Badge, Avatar, Skeleton, Progress, Table, Meter, Spinner, Kbd |
 | Patterns | EmptyState, Stepper, Timeline; complete searchable, validated and persistent workflows |
+| AI | Conversation/Message, ChatComposer, ToolCall, SourceCitation |
 
-All 48 components have compiling examples, live previews, readable source and generated local API metadata. The documentation includes search, preset and appearance controls, mobile previews, and five working applications: a project dashboard, workspace settings, resource discovery, a multi-step project brief and a team activity inbox. Search, validation, review, filtering, read/saved states, draft persistence and export work locally. Selected files remain on the device; no backend is connected.
+All 52 components have compiling examples, live previews, readable source and generated local API metadata. The documentation includes search, preset and appearance controls, mobile previews, and five working applications: a project dashboard, workspace settings, resource discovery, a multi-step project brief and a team activity inbox. Search, validation, review, filtering, read/saved states, draft persistence and export work locally. These five examples run locally in the browser. The separate Workbench described below has its own protected backend.
+
+## AI Workbench
+
+The [Workbench](apps/workbench/README.md) is a separate owner workspace for building settings, form and dashboard drafts. It combines streaming conversations, a server-configured model selector, eight typed tools, versioned documentation retrieval, editable previews, revision restore and compiling React exports. It consumes the real Rillmark package; provider code stays out of the library.
+
+Use [the deployment guide](deploy/workbench/README.md) for a standalone Contabo Docker Compose stack and GitHub Actions pipeline. This does not modify the existing Kubernetes deployment. Live-provider evaluation and production deployment remain release gates, not completed claims.
+
+The original [vector identity](brand/README.md) includes an editable symbol, custom wordmark and illustration family, generated with local Python and exported through Inkscape.
 
 ## A different feel in two settings
 
@@ -94,11 +105,11 @@ Open [local documentation](http://localhost:5173). Sources are in `packages/rill
 npm run check          # source/example consistency, token contrast, TS, ESLint, unit tests
 npm run build          # static documentation in dist/
 npm run package:build # JS, declarations, CSS and tokens from canonical source
-npm run test:package  # packed tarball in a fresh app; headed interaction/style tests
-npm run test:e2e      # headed Chrome: all components, a11y, mobile and complete workflows
+npm run test:package  # packed tarball in a fresh app; headless interaction/style tests
+npm run test:e2e      # headless Chromium: all components, a11y, mobile and complete workflows
 ```
 
-CI runs these useful repeatable checks, using headed Chromium under Xvfb. See [verification](docs/verification.md) and [release instructions](docs/releasing.md).
+Browser checks run headlessly by default; set `RILLMARK_HEADED=1` only when an external browser window is wanted. Interactive previews can stay in the chat’s in-app browser. CI uses the same headless checks. See [verification](docs/verification.md) and [release instructions](docs/releasing.md).
 
 ## Hosting
 
@@ -121,6 +132,8 @@ The build stage runs `npm ci` and `npm run build` on the builder's own platform 
 [`images.yml`](.github/workflows/images.yml) builds and smoke-tests `linux/amd64` on pull requests. On `main` it pushes `ghcr.io/bereketabera/rillmark/web:<first 12 characters of the commit>` for `linux/amd64` and `linux/arm64`, pulls the `linux/amd64` digest back to smoke-test it and scan it with trivy, and then records the index and `linux/amd64` digests in the run summary and an `image-digests` artifact. Both jobs also build `linux/arm64`, the pull request job into the cache only; the runners are x86-64, so its `apk upgrade` runs under QEMU.
 
 ## Release boundaries
+
+See the [support matrix and change policy](docs/support-policy.md) for tested environments, experimental APIs and release gates.
 
 This scoped release excludes spreadsheet grids, rich-text editing and complex charts. Chromium is verified; dedicated Safari/Firefox, real touch-device and screen-reader sessions remain unverified. Automated accessibility checks supplement keyboard and visual review; they do not establish complete conformance.
 
