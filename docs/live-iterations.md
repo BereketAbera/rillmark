@@ -34,3 +34,12 @@ The site remains a clearly labeled **0.3 development preview** until the separat
 - Previous production retained: `dpl_DMuyuoSjD3zrDh6K3EQ7QnzZHshZ`.
 - Only the 270 compiled static files were deployed. The public HTML matches the local artifact byte-for-byte; preview source and installation documentation contain the expected updates. Direct scripted source fetches can trigger Vercel's security checkpoint; deployment protection remains enabled.
 - The initial public AppShell and NavigationMenu browser checks passed. The subsequent automated dashboard journey hit Vercel's browser-verification checkpoint before loading the application; the in-app browser loaded successfully after automatic verification. Do not weaken deployment protection to make a public smoke test pass.
+
+## December 4 illustration collection
+
+- Source: `678e63661935fca7ee253850a029cb450d2b5c08`, pushed to `BereketAbera/rillmark` on `feat/production-workbench`.
+- Verified preview: `dpl_5huX3tRSgBKrACnrusDpQMBCSWsS`; confirmed the compiled bundle, layered SVG and illustration guide.
+- Production: `dpl_GJbGEY2ftf7ReuCGyiFjqYyKyWTX`, ready and assigned to both existing production aliases. Published the same 291-file static artifact from the preview; no npm or Workbench deployment.
+- Public verification: expected `index-BRVezxQa.js`, new dark artwork and gallery content/render in the in-app browser. The connected deployment fetch returns the collection with HTTP 200, `application/zip` and its ZIP signature. The in-app download completion wait stalled; a direct scripted download received HTTP 403 from the existing protection. Local SVG/ZIP download workflows pass in Chromium, Firefox and WebKit; no protection settings were changed.
+- Local gates: generation/validation, TypeScript, lint, 62 unit tests, production build, packed consumers, 11 focused Chromium journeys, and the gallery across all three engines (36 accessibility scans over mobile/desktop and all six palettes). Inkscape proof board and mobile captures reviewed.
+- Previous production retained for rollback: `dpl_6u47r9jWogaMcazigQUZXq7SAci5` from source `413e5eca39ad9995277b513645230ea5c8cae3d7`.

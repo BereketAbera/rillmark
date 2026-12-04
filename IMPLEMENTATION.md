@@ -8,6 +8,7 @@
 - [x] Document usage, licensing and the two-step generation/export workflow; expose the guide to consuming agents. Assets are separate from the npm component distribution.
 - [x] Pass `npm run check` (62 unit tests), `npm run build`, fresh packed-consumer verification and 11 focused Chromium journeys. Pass the gallery workflow in Chromium, Firefox and WebKit: 320/1440px, all six preset/appearance combinations, 36 accessibility scans total, loaded artwork and both download formats.
 - [x] Validate unique SVG IDs, named layers, portable web geometry and ZIP integrity. Review the Inkscape proof board, mobile WebKit captures and the light/dark gallery in the in-app browser.
+- [x] Push source `678e63661935fca7ee253850a029cb450d2b5c08`, verify the preview and publish its 291-file static artifact. Production `dpl_GJbGEY2ftf7ReuCGyiFjqYyKyWTX` is ready on https://rillmark.vercel.app; the expected bundle, artwork and gallery render are verified. The connected deployment fetch returns the ZIP successfully; browser-download completion on the public domain remains unverified after the in-app download wait stalled, while local downloads pass in all three engines.
 
 The illustrations use no raster inputs, stock artwork, external resources or scene fonts. Real-device and assistive-technology release gates remain as documented below. Publication provenance is recorded in [live iterations](docs/live-iterations.md).
 
