@@ -64,6 +64,16 @@ Official references: [Auto Router](https://openrouter.ai/docs/guides/routing/rou
 
 ## What the AI can do
 
+### Illustrated starting points
+
+The Workbench uses Rillmark's original **Collected currents** artwork. A new chat offers prompts that fill and focus the composer for editing; choosing a prompt does not send it. Explore mode links to source search and keeps the manual canvas starters available.
+
+The **Tools** view shows the conversation's actual tool calls, including their statuses and results. Before the first call, it explains what tools can do and offers a screen-request starter. During a turn or conversation restoration it shows a waiting state instead. A retrieval tool with no matches offers a route back to source search.
+
+The **Sources** view distinguishes an unsearched shelf, zero matching passages, an empty index, search in progress and a failed request with retry. Suggested searches call the existing retrieval endpoint; opening a match shows its versioned source. Queries and results survive switching between Assistant, Tools and Sources within a conversation.
+
+Artwork is decorative, uses explicit dimensions and follows the host's Rillmark appearance attribute. The Workbench shell currently uses Fieldnotes light; changing the preview's preset affects the screen draft, not the shell. All SVGs are local, with no new runtime dependency or external image request.
+
 The eight authored tools are `search_guidance`, `get_component_contract`, `get_theme_tokens`, `get_screen_draft`, `create_screen_draft`, `update_screen_draft`, `validate_screen_draft`, and `export_react`. Built-in shell/file/web tools and delegation are disabled. The model cannot supply arbitrary executable preview code or choose a different session for draft writes.
 
 Drafts support settings, form and dashboard layouts, up to 12 text/email/textarea/switch fields, and up to six metrics. Changes use optimistic revision checks and stable operation IDs. Restore creates another revision. The preview is a compiled renderer in a same-origin iframe; exported strings are escaped JavaScript literals. Preview form submission is explicitly local—connect exported `onSubmit` to your product's persistence.

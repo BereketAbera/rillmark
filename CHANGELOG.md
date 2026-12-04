@@ -2,6 +2,7 @@
 
 ## 0.3.0-dev.0 (unreleased)
 
+- Bring Collected currents into Workbench chat, tool activity and RAG empty states, with editable prompt starters, inspectable tool inputs, source-search suggestions and recovery actions.
 - Add Collected currents: four original Inkscape illustration scenes in light/dark, a free editable SVG download gallery, homepage artwork and illustrated example empty states.
 - Base dashboard metric columns, heading size and status layout on available content width, including when embedded beside documentation navigation.
 - Harden long-label reflow across text and action components; keep pagination actions aligned in narrow containers and align table headers with their cells.

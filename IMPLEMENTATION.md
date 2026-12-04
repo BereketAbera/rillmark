@@ -1,5 +1,16 @@
 # Implementation checklist
 
+## Illustrated Workbench states — 2026-12-04
+
+- [x] Bring Collected currents into new-chat, tool-activity and source-search states using shared decorative artwork with reserved dimensions and Rillmark's appearance attribute. Preserve the Fieldnotes light shell and existing canvas artwork.
+- [x] Make chat suggestions prepare and focus an editable prompt, with no automatic send. Offer source browsing in Explore mode; leave manual screen creation available. Keep the welcome illustration visible by applying transcript auto-scroll only to conversations with messages.
+- [x] Add a Tools view backed by actual conversation tool parts, with input disclosures, real statuses/results, a useful idle state, and a separate pending/restoration state. Empty retrieval results link back to source search.
+- [x] Distinguish an unsearched reference shelf, no matching passages, an empty index, a pending query and a failed query with retry. Suggested searches use real retrieval; query/results survive panel switching. Abort requests on unmount and keep search errors separate from chat errors.
+- [x] Pass root generation/validation, TypeScript, ESLint, 62 unit tests, static build and packed-consumer checks. Pass Workbench production build/typecheck, 16 unit tests and all six headless browser journeys; the six standalone database integration tests were not enabled for this UI-only pass.
+- [x] Verify 320/1440px layouts, nine new accessibility scans, loaded illustrations, prompt focus without sending, keyword search/citation dialogs, failed-search retry, empty-index Explore mode with real manual draft creation, and empty tool retrieval recovery. Existing tool execution/edit/restore/export/resume/model-selection/cancellation journeys still pass. Review desktop and mobile captures and the Tools/Sources views in the in-app browser.
+
+Browser runs use the explicitly labeled scripted model with real tools and the dedicated test database. Live OpenRouter, semantic retrieval quality and public Workbench deployment remain unverified; the separate Contabo host/domain/secrets and provider key are still required. The previously documented development Workflow retry/authentication limitation continues for older stored runs. No API/auth/deployment configuration was changed, and the temporary fixture server/database are stopped after review.
+
 ## Original vector collection — 2026-12-04
 
 - [x] Draw four original scenes in local Python geometry: a working studio, an open collection, a connected search and a quiet inbox. Supply matching light/dark palettes, named Inkscape layers and a review board.
