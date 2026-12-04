@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from 'react'
+import { NativeSelect } from './select'
 import {
   useTable, tableFeatures, rowSortingFeature, createSortedRowModel, sortFns,
   columnFilteringFeature, globalFilteringFeature, createFilteredRowModel, filterFns,
@@ -94,8 +95,6 @@ export type DataTableProps<T extends object> = Omit<React.ComponentProps<'div'>,
   toolbar?: (selection: DataTableSelection<T>) => React.ReactNode
 }
 
-const selectStyles = 'h-11 max-w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50'
-
 /** A native table with explicit client/server data ownership and stable selection. */
 export function DataTable<T extends object>({ data, columns, caption, getRowId, getRowLabel = getRowId, mode = 'client', rowCount,
   state: controlled, onStateChange, defaultState, selectable = true, loading = false, error, onRetry,
@@ -148,7 +147,7 @@ export function DataTable<T extends object>({ data, columns, caption, getRowId, 
   return <div {...props} className={cn('min-w-0 space-y-4', className)} data-slot="data-table">
     <div className="flex flex-wrap items-end gap-3">
       <label className="relative min-w-48 flex-1"><span className="sr-only">{labels.search}</span><Search aria-hidden="true" size={16} className="pointer-events-none absolute start-3.5 top-3.5 text-muted-foreground"/><Input type="search" value={state.globalFilter} onChange={event => table.setGlobalFilter(event.target.value)} placeholder={labels.search} disabled={loading} className="ps-10"/></label>
-      {columns.filter(column => column.filterOptions).map(column => <label key={column.id} className="flex flex-col gap-1 text-xs text-muted-foreground"><span>{column.header}</span><select aria-label={column.header} className={selectStyles} disabled={loading} value={String(state.columnFilters.find(filter => filter.id === column.id)?.value ?? '')} onChange={event => table.getColumn(column.id)?.setFilterValue(event.target.value || undefined)}><option value="">{labels.all}</option>{column.filterOptions?.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>)}
+      {columns.filter(column => column.filterOptions).map(column => <label key={column.id} className="flex flex-col gap-1 text-xs text-muted-foreground"><span>{column.header}</span><NativeSelect aria-label={column.header} disabled={loading} value={String(state.columnFilters.find(filter => filter.id === column.id)?.value ?? '')} onChange={event => table.getColumn(column.id)?.setFilterValue(event.target.value || undefined)}><option value="">{labels.all}</option>{column.filterOptions?.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</NativeSelect></label>)}
       {filtered && <Button variant="ghost" disabled={loading} onClick={() => change(previous => ({ ...previous, globalFilter: '', columnFilters: [], pagination: { ...previous.pagination, pageIndex: 0 } }))}>{labels.clearFilters}</Button>}
       <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" disabled={loading}><Columns3 aria-hidden="true"/>{labels.columns}</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{columns.map(column => <DropdownMenuCheckboxItem key={column.id} checked={table.getColumn(column.id)?.getIsVisible()} disabled={column.hideable === false || (visible.length === 1 && visible[0].id === column.id)} onSelect={event => event.preventDefault()} onCheckedChange={value => table.getColumn(column.id)?.toggleVisibility(value)}>{column.header}</DropdownMenuCheckboxItem>)}</DropdownMenuContent></DropdownMenu>
     </div>
@@ -164,7 +163,7 @@ export function DataTable<T extends object>({ data, columns, caption, getRowId, 
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
       <p role="status" aria-atomic="true" className="text-muted-foreground">{loading ? labels.loading : error ? null : `${summary} · ${labels.page(page + 1, pages)}`}</p>
-      <div className="flex flex-wrap items-center gap-2"><label className="flex items-center gap-2 text-muted-foreground">{labels.pageSize}<select aria-label={labels.pageSize} className={selectStyles} value={state.pagination.pageSize} disabled={busy} onChange={event => change(previous => ({ ...previous, pagination: { pageIndex: 0, pageSize: Number(event.target.value) } }))}>{Array.from(new Set([10, 20, 50, state.pagination.pageSize])).sort((a,b) => a-b).map(size => <option key={size} value={size}>{size}</option>)}</select></label><nav aria-label={caption} className="flex flex-wrap gap-1">{[[labels.first, 0, page === 0], [labels.previous, page - 1, page === 0], [labels.next, page + 1, page >= pages - 1], [labels.last, pages - 1, page >= pages - 1]].map(([label, index, disabled]) => <Button key={String(label)} variant="outline" disabled={busy || Boolean(disabled)} onClick={() => table.setPageIndex(Number(index))}>{label}</Button>)}</nav></div>
+      <div className="flex flex-wrap items-center gap-2"><label className="flex items-center gap-2 text-muted-foreground">{labels.pageSize}<NativeSelect aria-label={labels.pageSize} value={state.pagination.pageSize} disabled={busy} onChange={event => change(previous => ({ ...previous, pagination: { pageIndex: 0, pageSize: Number(event.target.value) } }))}>{Array.from(new Set([10, 20, 50, state.pagination.pageSize])).sort((a,b) => a-b).map(size => <option key={size} value={size}>{size}</option>)}</NativeSelect></label><nav aria-label={caption} className="flex flex-wrap gap-1">{[[labels.first, 0, page === 0], [labels.previous, page - 1, page === 0], [labels.next, page + 1, page >= pages - 1], [labels.last, pages - 1, page >= pages - 1]].map(([label, index, disabled]) => <Button key={String(label)} variant="outline" disabled={busy || Boolean(disabled)} onClick={() => table.setPageIndex(Number(index))}>{label}</Button>)}</nav></div>
     </div>
   </div>
 }

@@ -2,7 +2,7 @@
 
 A focused list of choices.
 
-Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem. Radix supplies typeahead and keyboard selection. Item values must be nonempty.
+Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem, or use NativeSelect with native option children for browser-native menus and form behavior. NativeSelect reserves space for an inset decorative caret; className/ref target the select and wrapperClassName controls its layout. Radix supplies typeahead and keyboard selection. Item values must be nonempty.
 
 ## Install
 
@@ -20,7 +20,7 @@ Import components from `rillmark/select`. Load `rillmark/styles.css` once, or us
 "use client"
 import { useState } from "react"
 import { Field } from "rillmark/field"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "rillmark/select"
+import { NativeSelect, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "rillmark/select"
 
 export default function ComponentDemo() {
   const [region, setRegion] = useState("east")
@@ -32,11 +32,19 @@ export default function ComponentDemo() {
   </Field>
 }
 
+export function NativeSelectExample() {
+  return <Field label="Page size" className="w-full max-w-sm">
+    <NativeSelect name="pageSize" defaultValue="20">
+      <option value="10">10 rows</option><option value="20">20 rows</option><option value="50">50 rows</option>
+    </NativeSelect>
+  </Field>
+}
+
 ```
 
 ## API
 
-Exports (generated from TypeScript): `Select`, `SelectGroup`, `SelectValue`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`. Native element and underlying Radix props are forwarded.
+Exports (generated from TypeScript): `Select`, `SelectGroup`, `SelectValue`, `NativeSelect`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`. Native element and underlying Radix props are forwarded.
 
 Locally declared props (generated):
 
@@ -45,6 +53,7 @@ Locally declared props (generated):
 | Select.value | `string` | Optional |  |
 | Select.defaultValue | `string` | Optional |  |
 | Select.onValueChange | `((value: string) => void)` | Optional |  |
+| NativeSelect.wrapperClassName | `string` | Optional | Layout classes for the wrapper; className and ref target the native select. |
 | SelectTrigger.asChild | `boolean` | Optional |  |
 | SelectContent.asChild | `boolean` | Optional |  |
 | SelectItem.asChild | `boolean` | Optional |  |

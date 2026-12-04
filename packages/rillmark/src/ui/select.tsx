@@ -13,6 +13,21 @@ export function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>)
 export const SelectGroup = SelectPrimitive.Group
 export const SelectValue = SelectPrimitive.Value
 
+export interface NativeSelectProps extends React.ComponentProps<'select'> {
+  /** Layout classes for the wrapper; className and ref target the native select. */
+  wrapperClassName?: string
+}
+
+/** Native selection and form behavior with the same inset caret as SelectTrigger. */
+export function NativeSelect({ className, wrapperClassName, children, multiple, size, dir, ...props }: NativeSelectProps) {
+  const control = useFieldControl(props)
+  const listbox = multiple || (size !== undefined && size > 1)
+  return <span data-slot="native-select" dir={dir} className={cn('relative inline-grid min-w-0 items-center text-foreground', wrapperClassName)}>
+    <select {...props} {...control} multiple={multiple} size={size} dir={dir} className={cn('col-start-1 row-start-1 min-w-0 w-full appearance-none rounded-xl rounded-tr-(--radius-corner) border border-input bg-card ps-3.5 text-sm text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive', listbox ? 'min-h-11 py-2 pe-3.5' : 'h-11 truncate pe-10', className)}>{children}</select>
+    {!listbox && <Chevron data-slot="select-caret" className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"/>}
+  </span>
+}
+
 export function SelectTrigger({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   const control = useFieldControl(props)
   return (

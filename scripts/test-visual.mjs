@@ -9,4 +9,4 @@ run(['build','--platform','linux/amd64','-f','deploy/verification/Dockerfile','-
 run(['run','--rm','--platform','linux/amd64','--ipc=host',
   '--mount',`type=bind,source=${snapshots},target=/workspace/tests/visual/snapshots${update?'':',readonly'}`,
   '--mount',`type=bind,source=${results},target=/workspace/test-results`,
-  'rillmark-visual:local','npx','playwright','test','--config','playwright.visual.config.ts',...(update?['--update-snapshots']:[])])
+  'rillmark-visual:local','npx','playwright','test','--config','playwright.visual.config.ts',...(update?['--update-snapshots=all']:[])])

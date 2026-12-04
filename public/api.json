@@ -2467,11 +2467,12 @@
     "title": "Select",
     "category": "Forms",
     "description": "A focused list of choices.",
-    "guidance": "Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem. Radix supplies typeahead and keyboard selection. Item values must be nonempty.",
+    "guidance": "Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem, or use NativeSelect with native option children for browser-native menus and form behavior. NativeSelect reserves space for an inset decorative caret; className/ref target the select and wrapperClassName controls its layout. Radix supplies typeahead and keyboard selection. Item values must be nonempty.",
     "exports": [
       "Select",
       "SelectGroup",
       "SelectValue",
+      "NativeSelect",
       "SelectTrigger",
       "SelectContent",
       "SelectItem",
@@ -2500,6 +2501,18 @@
             "type": "((value: string) => void)",
             "required": false,
             "description": ""
+          }
+        ]
+      },
+      {
+        "name": "NativeSelect",
+        "description": "Native selection and form behavior with the same inset caret as SelectTrigger.",
+        "props": [
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "required": false,
+            "description": "Layout classes for the wrapper; className and ref target the native select."
           }
         ]
       },

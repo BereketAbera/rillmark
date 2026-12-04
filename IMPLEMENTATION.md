@@ -1,5 +1,15 @@
 # Implementation checklist
 
+## Select caret spacing — 2026-12-04
+
+- [x] Replace every application-owned native select with shared `NativeSelect`: DataTable facets/page size, dashboard status editor, documentation preset picker, and Workbench model/preset/control selectors. Keep native events, forms, refs and keyboard behavior.
+- [x] Inset the decorative caret by 14px using logical positioning and reserve 40px of end padding. Match existing Radix Select/Combobox spacing, preserve native listboxes without a caret, and document the public export with a compiling consumer example.
+- [x] Pass `npm run check` (62 unit tests), documentation build, fresh packed consumer verification, 21 focused Chromium/Firefox/WebKit checks, Workbench TypeScript, and two existing fixture journeys covering model switching and draft editing.
+- [x] Measure 90 rendered controls across 27 desktop/mobile/LTR/RTL layouts; all carets have the expected 14px inset. Review the dashboard in the in-app browser and the Workbench editor screenshot.
+- [x] Refresh the seven affected dashboard snapshots; verify all 14 visual tests / 16 snapshots in pinned Linux without update mode. Explicit snapshot refresh now writes all actual images so small intentional changes below the comparison tolerance are captured.
+
+No provider credentials, publication or deployment were needed. The existing Workbench fixture-generation retry limitation documented below remains unchanged; the current UI journeys passed.
+
 ## Release hardening and data workspace checkpoint — 2026-12-04
 
 The unpublished **0.3.0-dev.0** candidate now has **55 component modules and one reusable free MIT dashboard block**. This checkpoint supersedes the older core verification gaps below; Workbench live-provider and deployment gates remain separate.

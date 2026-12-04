@@ -2503,11 +2503,12 @@
     "title": "Select",
     "category": "Forms",
     "description": "A focused list of choices.",
-    "guidance": "Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem. Radix supplies typeahead and keyboard selection. Item values must be nonempty.",
+    "guidance": "Compose Select, SelectTrigger, SelectValue, SelectContent and SelectItem, or use NativeSelect with native option children for browser-native menus and form behavior. NativeSelect reserves space for an inset decorative caret; className/ref target the select and wrapperClassName controls its layout. Radix supplies typeahead and keyboard selection. Item values must be nonempty.",
     "exports": [
       "Select",
       "SelectGroup",
       "SelectValue",
+      "NativeSelect",
       "SelectTrigger",
       "SelectContent",
       "SelectItem",
@@ -2536,6 +2537,18 @@
             "type": "((value: string) => void)",
             "required": false,
             "description": ""
+          }
+        ]
+      },
+      {
+        "name": "NativeSelect",
+        "description": "Native selection and form behavior with the same inset caret as SelectTrigger.",
+        "props": [
+          {
+            "name": "wrapperClassName",
+            "type": "string",
+            "required": false,
+            "description": "Layout classes for the wrapper; className and ref target the native select."
           }
         ]
       },
@@ -2627,7 +2640,7 @@
     "dependencies": [
       "radix-ui@^1.8.1"
     ],
-    "example": "\"use client\"\nimport { useState } from \"react\"\nimport { Field } from \"rillmark/field\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"rillmark/select\"\n\nexport default function ComponentDemo() {\n  const [region, setRegion] = useState(\"east\")\n  return <Field label=\"Research region\" description=\"Your project’s primary field location.\" className=\"w-full max-w-sm\">\n    <Select value={region} onValueChange={setRegion}>\n      <SelectTrigger><SelectValue placeholder=\"Choose a region\" /></SelectTrigger>\n      <SelectContent><SelectItem value=\"east\">Eastern coast</SelectItem><SelectItem value=\"north\">Northern highlands</SelectItem><SelectItem value=\"central\">Central watershed</SelectItem><SelectItem value=\"south\" disabled>Southern reserve · full</SelectItem></SelectContent>\n    </Select>\n  </Field>\n}\n"
+    "example": "\"use client\"\nimport { useState } from \"react\"\nimport { Field } from \"rillmark/field\"\nimport { NativeSelect, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"rillmark/select\"\n\nexport default function ComponentDemo() {\n  const [region, setRegion] = useState(\"east\")\n  return <Field label=\"Research region\" description=\"Your project’s primary field location.\" className=\"w-full max-w-sm\">\n    <Select value={region} onValueChange={setRegion}>\n      <SelectTrigger><SelectValue placeholder=\"Choose a region\" /></SelectTrigger>\n      <SelectContent><SelectItem value=\"east\">Eastern coast</SelectItem><SelectItem value=\"north\">Northern highlands</SelectItem><SelectItem value=\"central\">Central watershed</SelectItem><SelectItem value=\"south\" disabled>Southern reserve · full</SelectItem></SelectContent>\n    </Select>\n  </Field>\n}\n\nexport function NativeSelectExample() {\n  return <Field label=\"Page size\" className=\"w-full max-w-sm\">\n    <NativeSelect name=\"pageSize\" defaultValue=\"20\">\n      <option value=\"10\">10 rows</option><option value=\"20\">20 rows</option><option value=\"50\">50 rows</option>\n    </NativeSelect>\n  </Field>\n}\n"
   },
   {
     "name": "separator",
