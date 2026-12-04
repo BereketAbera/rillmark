@@ -215,6 +215,127 @@
     "dependencies": []
   },
   {
+    "name": "app-shell",
+    "title": "AppShell",
+    "category": "Structure",
+    "description": "A workspace that finds its rhythm.",
+    "guidance": "Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs=\"div\" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.",
+    "exports": [
+      "AppShell",
+      "AppShellNavItem"
+    ],
+    "api": [
+      {
+        "name": "AppShell",
+        "description": "",
+        "props": [
+          {
+            "name": "brand",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "navigation",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "header",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "sidebarFooter",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "collapsed",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultCollapsed",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "onCollapsedChange",
+            "type": "((collapsed: boolean) => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "mobileOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMobileOpenChange",
+            "type": "((open: boolean) => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "contentAs",
+            "type": "\"div\" | \"main\"",
+            "required": false,
+            "description": "Use div when embedding inside an existing main landmark.",
+            "default": "main"
+          },
+          {
+            "name": "mainId",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<{ navigation: string; open: string; close: string; collapse: string; expand: string; skip: string; description: string; }>",
+            "required": false,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "name": "AppShellNavItem",
+        "description": "",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "lucide-react@^1.67.0"
+    ]
+  },
+  {
     "name": "avatar",
     "title": "Avatar",
     "category": "Feedback",
@@ -457,6 +578,11 @@
     ],
     "api": [
       {
+        "name": "Card",
+        "description": "",
+        "props": []
+      },
+      {
         "name": "CardHeader",
         "description": "",
         "props": []
@@ -486,11 +612,6 @@
       },
       {
         "name": "CardFooter",
-        "description": "",
-        "props": []
-      },
-      {
-        "name": "Card",
         "description": "",
         "props": []
       }
@@ -569,6 +690,13 @@
             "required": false,
             "description": "",
             "default": "Stop response"
+          },
+          {
+            "name": "hint",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Enter to send · Shift+Enter for a new line"
           },
           {
             "name": "maxLength",
@@ -1080,6 +1208,170 @@
     "dependencies": []
   },
   {
+    "name": "data-table",
+    "title": "DataTable",
+    "category": "Patterns",
+    "description": "Useful data, with room to act.",
+    "guidance": "A native table powered by TanStack Table. Stable row IDs preserve selection through sorting and pagination. Client mode owns transforms; server mode requires controlled state and rowCount and delegates all three transforms to your API. Selected IDs can span pages; selectedRows includes only supplied records. Keep columns stable for large datasets. Use the Data tables guide for integration and limits.",
+    "exports": [
+      "createDataTableState",
+      "DataTable"
+    ],
+    "api": [
+      {
+        "name": "createDataTableState",
+        "description": "",
+        "props": [
+          {
+            "name": "sorting",
+            "type": "SortingState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "columnFilters",
+            "type": "ColumnFiltersState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "globalFilter",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "pagination",
+            "type": "PaginationState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "rowSelection",
+            "type": "RowSelectionState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "columnVisibility",
+            "type": "Record<string, boolean>",
+            "required": false,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "name": "DataTable",
+        "description": "A native table with explicit client/server data ownership and stable selection.",
+        "props": [
+          {
+            "name": "mode",
+            "type": "\"client\" | \"server\"",
+            "required": false,
+            "description": "",
+            "default": "client"
+          },
+          {
+            "name": "rowCount",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "state",
+            "type": "DataTableState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onStateChange",
+            "type": "StateChange",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "data",
+            "type": "T[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "columns",
+            "type": "DataTableColumn<T>[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "getRowId",
+            "type": "(row: T) => string",
+            "required": true,
+            "description": "Never use the array index for mutable or remotely paginated data."
+          },
+          {
+            "name": "getRowLabel",
+            "type": "((row: T) => string)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultState",
+            "type": "Partial<DataTableState>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "selectable",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": true
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onRetry",
+            "type": "(() => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<DataTableLabels>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "toolbar",
+            "type": "((selection: DataTableSelection<T>) => ReactNode)",
+            "required": false,
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "@tanstack/react-table@9.3.1",
+      "lucide-react@^1.67.0"
+    ]
+  },
+  {
     "name": "dialog",
     "title": "Dialog",
     "category": "Overlays",
@@ -1105,6 +1397,13 @@
             "type": "boolean",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Close dialog"
           }
         ]
       },
@@ -1175,6 +1474,26 @@
     "dependencies": [
       "radix-ui@^1.8.1",
       "lucide-react@^1.67.0"
+    ]
+  },
+  {
+    "name": "direction-provider",
+    "title": "DirectionProvider",
+    "category": "Structure",
+    "description": "A shared direction for interactive controls.",
+    "guidance": "Wrap your interface in DirectionProvider and set the matching dir on html or the local DOM container. The provider passes direction through Radix portals and keyboard interactions; it does not translate labels. Sheet supports logical start/end sides alongside physical left/right.",
+    "exports": [
+      "DirectionProvider"
+    ],
+    "api": [
+      {
+        "name": "DirectionProvider",
+        "description": "Supplies direction to portalled Radix controls. Set the same dir on html or the local DOM container.",
+        "props": []
+      }
+    ],
+    "dependencies": [
+      "radix-ui@^1.8.1"
     ]
   },
   {
@@ -1938,6 +2257,12 @@
             "type": "(page: number) => void",
             "required": true,
             "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<PaginationLabels>",
+            "required": false,
+            "description": ""
           }
         ]
       }
@@ -2323,10 +2648,17 @@
           },
           {
             "name": "side",
-            "type": "\"left\" | \"right\"",
+            "type": "\"left\" | \"right\" | \"start\" | \"end\"",
             "required": false,
             "description": "",
             "default": "right"
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Close panel"
           }
         ]
       },

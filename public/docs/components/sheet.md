@@ -48,7 +48,8 @@ Locally declared props (generated):
 | Component.prop | Type | Requirement/default | Description |
 |---|---|---|---|
 | SheetContent.asChild | `boolean` | Optional |  |
-| SheetContent.side | `"left" \| "right"` | right |  |
+| SheetContent.side | `"left" \| "right" \| "start" \| "end"` | right |  |
+| SheetContent.closeLabel | `string` | Close panel |  |
 | SheetTitle.asChild | `boolean` | Optional |  |
 | SheetDescription.asChild | `boolean` | Optional |  |
 | SheetTrigger.asChild | `boolean` | Optional |  |

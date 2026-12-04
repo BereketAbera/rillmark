@@ -218,6 +218,128 @@
     "example": "import { Alert, AlertDescription, AlertTitle } from \"rillmark/alert\"\n\nexport default function ComponentDemo() {\n  return <div className=\"w-full max-w-lg space-y-4\">\n    <Alert variant=\"accent\"><AlertTitle>Ready for the next chapter</AlertTitle><AlertDescription>All 12 observations have been reviewed. Your team can begin the synthesis.</AlertDescription></Alert>\n    <Alert variant=\"danger\"><AlertTitle>Two notes need attention</AlertTitle><AlertDescription>Add a site location to each note before including it in your report.</AlertDescription></Alert>\n  </div>\n}\n"
   },
   {
+    "name": "app-shell",
+    "title": "AppShell",
+    "category": "Structure",
+    "description": "A workspace that finds its rhythm.",
+    "guidance": "Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs=\"div\" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.",
+    "exports": [
+      "AppShell",
+      "AppShellNavItem"
+    ],
+    "api": [
+      {
+        "name": "AppShell",
+        "description": "",
+        "props": [
+          {
+            "name": "brand",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "navigation",
+            "type": "ReactNode",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "header",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "sidebarFooter",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "collapsed",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultCollapsed",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "onCollapsedChange",
+            "type": "((collapsed: boolean) => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "mobileOpen",
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onMobileOpenChange",
+            "type": "((open: boolean) => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "contentAs",
+            "type": "\"div\" | \"main\"",
+            "required": false,
+            "description": "Use div when embedding inside an existing main landmark.",
+            "default": "main"
+          },
+          {
+            "name": "mainId",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<{ navigation: string; open: string; close: string; collapse: string; expand: string; skip: string; description: string; }>",
+            "required": false,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "name": "AppShellNavItem",
+        "description": "",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "lucide-react@^1.67.0"
+    ],
+    "example": "import { useState } from 'react'\nimport { AppShell, AppShellNavItem } from 'rillmark/app-shell'\nexport default function AppShellDemo() {\n  const [view,setView]=useState('Overview')\n  return <AppShell contentAs=\"div\" className=\"w-full overflow-hidden rounded-2xl border border-border\" brand={<strong>Estuary</strong>} header={<span>{view}</span>} navigation={['Overview','Projects','Archive'].map(label=><AppShellNavItem key={label} href={`#${label.toLowerCase()}`} label={label} active={view===label} onClick={event=>{event.preventDefault();setView(label)}}/>)}><h2 className=\"text-xl font-semibold\">{view}</h2><p className=\"mt-3 text-sm text-muted-foreground\">Your workspace, with room to grow. Resize to try the mobile navigation.</p></AppShell>\n}\n"
+  },
+  {
     "name": "avatar",
     "title": "Avatar",
     "category": "Feedback",
@@ -465,6 +587,11 @@
     ],
     "api": [
       {
+        "name": "Card",
+        "description": "",
+        "props": []
+      },
+      {
         "name": "CardHeader",
         "description": "",
         "props": []
@@ -494,11 +621,6 @@
       },
       {
         "name": "CardFooter",
-        "description": "",
-        "props": []
-      },
-      {
-        "name": "Card",
         "description": "",
         "props": []
       }
@@ -578,6 +700,13 @@
             "required": false,
             "description": "",
             "default": "Stop response"
+          },
+          {
+            "name": "hint",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Enter to send · Shift+Enter for a new line"
           },
           {
             "name": "maxLength",
@@ -1096,6 +1225,171 @@
     "example": "import { Conversation, Message } from 'rillmark/conversation'\nexport default function ConversationDemo() { return <Conversation><Message author=\"You\" tone=\"user\">Which control suits a short list?</Message><Message author=\"Assistant\">Use a Select for one choice from a compact list.</Message></Conversation> }\n"
   },
   {
+    "name": "data-table",
+    "title": "DataTable",
+    "category": "Patterns",
+    "description": "Useful data, with room to act.",
+    "guidance": "A native table powered by TanStack Table. Stable row IDs preserve selection through sorting and pagination. Client mode owns transforms; server mode requires controlled state and rowCount and delegates all three transforms to your API. Selected IDs can span pages; selectedRows includes only supplied records. Keep columns stable for large datasets. Use the Data tables guide for integration and limits.",
+    "exports": [
+      "createDataTableState",
+      "DataTable"
+    ],
+    "api": [
+      {
+        "name": "createDataTableState",
+        "description": "",
+        "props": [
+          {
+            "name": "sorting",
+            "type": "SortingState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "columnFilters",
+            "type": "ColumnFiltersState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "globalFilter",
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "pagination",
+            "type": "PaginationState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "rowSelection",
+            "type": "RowSelectionState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "columnVisibility",
+            "type": "Record<string, boolean>",
+            "required": false,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "name": "DataTable",
+        "description": "A native table with explicit client/server data ownership and stable selection.",
+        "props": [
+          {
+            "name": "mode",
+            "type": "\"client\" | \"server\"",
+            "required": false,
+            "description": "",
+            "default": "client"
+          },
+          {
+            "name": "rowCount",
+            "type": "number",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "state",
+            "type": "DataTableState",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onStateChange",
+            "type": "StateChange",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "data",
+            "type": "T[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "columns",
+            "type": "DataTableColumn<T>[]",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          {
+            "name": "getRowId",
+            "type": "(row: T) => string",
+            "required": true,
+            "description": "Never use the array index for mutable or remotely paginated data."
+          },
+          {
+            "name": "getRowLabel",
+            "type": "((row: T) => string)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "defaultState",
+            "type": "Partial<DataTableState>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "selectable",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": true
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "description": "",
+            "default": false
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "onRetry",
+            "type": "(() => void)",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<DataTableLabels>",
+            "required": false,
+            "description": ""
+          },
+          {
+            "name": "toolbar",
+            "type": "((selection: DataTableSelection<T>) => ReactNode)",
+            "required": false,
+            "description": ""
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "@tanstack/react-table@9.3.1",
+      "lucide-react@^1.67.0"
+    ],
+    "example": "import { DataTable, type DataTableColumn } from 'rillmark/data-table'\ntype Member = { id: string; name: string; role: string; projects: number }\nconst members: Member[] = [\n  {id:'ada',name:'Ada Mensah',role:'Design',projects:8},\n  {id:'maya',name:'Maya Chen',role:'Engineering',projects:5},\n  {id:'niko',name:'Niko Reed',role:'Design',projects:3},\n  {id:'sam',name:'Sam Okafor',role:'Operations',projects:6},\n]\nconst columns: DataTableColumn<Member>[] = [\n  {id:'name',header:'Name',accessor:row=>row.name,hideable:false},\n  {id:'role',header:'Role',accessor:row=>row.role,filterOptions:['Design','Engineering','Operations'].map(value=>({value,label:value}))},\n  {id:'projects',header:'Projects',accessor:row=>row.projects,align:'end'},\n]\nexport default function DataTableDemo() {\n  return <div className=\"w-full\"><DataTable data={members} columns={columns} caption=\"Studio members\" getRowId={row=>row.id} getRowLabel={row=>row.name}/></div>\n}\n"
+  },
+  {
     "name": "dialog",
     "title": "Dialog",
     "category": "Overlays",
@@ -1121,6 +1415,13 @@
             "type": "boolean",
             "required": false,
             "description": ""
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Close dialog"
           }
         ]
       },
@@ -1193,6 +1494,27 @@
       "lucide-react@^1.67.0"
     ],
     "example": "\"use client\"\nimport { useState } from \"react\"\nimport { Button } from \"rillmark/button\"\nimport { Field } from \"rillmark/field\"\nimport { Input } from \"rillmark/input\"\nimport { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"rillmark/dialog\"\n\nexport default function ComponentDemo() {\n  const [open, setOpen] = useState(false)\n  const [name, setName] = useState(\"Fieldwork studio\")\n  const [saved, setSaved] = useState(name)\n  return <div className=\"space-y-3\">\n    <p className=\"text-sm text-muted-foreground\">Workspace: {saved}</p>\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogTrigger asChild><Button variant=\"outline\">Edit workspace</Button></DialogTrigger>\n      <DialogContent>\n        <DialogHeader><DialogTitle>A name for your work</DialogTitle><DialogDescription>Your team will see this in their workspace switcher.</DialogDescription></DialogHeader>\n        <form className=\"space-y-5\" onSubmit={(event) => { event.preventDefault(); setSaved(name.trim()); setOpen(false) }}>\n          <Field label=\"Workspace name\" required><Input value={name} onChange={(event) => setName(event.target.value)} minLength={2} /></Field>\n          <DialogFooter><Button type=\"submit\" disabled={name.trim().length < 2}>Save name</Button></DialogFooter>\n        </form>\n      </DialogContent>\n    </Dialog>\n  </div>\n}\n"
+  },
+  {
+    "name": "direction-provider",
+    "title": "DirectionProvider",
+    "category": "Structure",
+    "description": "A shared direction for interactive controls.",
+    "guidance": "Wrap your interface in DirectionProvider and set the matching dir on html or the local DOM container. The provider passes direction through Radix portals and keyboard interactions; it does not translate labels. Sheet supports logical start/end sides alongside physical left/right.",
+    "exports": [
+      "DirectionProvider"
+    ],
+    "api": [
+      {
+        "name": "DirectionProvider",
+        "description": "Supplies direction to portalled Radix controls. Set the same dir on html or the local DOM container.",
+        "props": []
+      }
+    ],
+    "dependencies": [
+      "radix-ui@^1.8.1"
+    ],
+    "example": "import { DirectionProvider } from 'rillmark/direction-provider'\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from 'rillmark/tabs'\n\nexport default function ComponentDemo() {\n  return <DirectionProvider dir=\"rtl\"><div dir=\"rtl\" className=\"w-full max-w-md\">\n    <Tabs defaultValue=\"overview\"><TabsList aria-label=\"أقسام المشروع\"><TabsTrigger value=\"overview\">نظرة عامة</TabsTrigger><TabsTrigger value=\"activity\">النشاط</TabsTrigger></TabsList>\n      <TabsContent value=\"overview\">مساحة للعمل المشترك.</TabsContent><TabsContent value=\"activity\">آخر تحديثات المشروع.</TabsContent>\n    </Tabs>\n  </div></DirectionProvider>\n}\n"
   },
   {
     "name": "dropdown-menu",
@@ -1966,6 +2288,12 @@
             "type": "(page: number) => void",
             "required": true,
             "description": ""
+          },
+          {
+            "name": "labels",
+            "type": "Partial<PaginationLabels>",
+            "required": false,
+            "description": ""
           }
         ]
       }
@@ -2358,10 +2686,17 @@
           },
           {
             "name": "side",
-            "type": "\"left\" | \"right\"",
+            "type": "\"left\" | \"right\" | \"start\" | \"end\"",
             "required": false,
             "description": "",
             "default": "right"
+          },
+          {
+            "name": "closeLabel",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "default": "Close panel"
           }
         ]
       },

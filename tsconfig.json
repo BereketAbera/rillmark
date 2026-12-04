@@ -32,15 +32,19 @@
       ],
       "rillmark/*": [
         "./packages/rillmark/src/ui/*"
+      ],
+      "rillmark/blocks/*": [
+        "./packages/rillmark/src/blocks/*"
       ]
     }
   },
   "include": [
     "src",
     "packages/rillmark/src",
-    "examples/components",
+    "examples",
     "tests",
     "vite.config.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "playwright.visual.config.ts"
   ]
 }

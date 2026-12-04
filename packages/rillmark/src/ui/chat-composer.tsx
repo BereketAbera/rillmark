@@ -15,11 +15,12 @@ export type ChatComposerProps = Omit<React.ComponentProps<'form'>, 'onSubmit' | 
   label?: string
   sendLabel?: string
   stopLabel?: string
+  hint?: string
   maxLength?: number
   placeholder?: string
 }
 /** Enter sends; Shift+Enter inserts a line. Composition and modifier keys retain native behavior. */
-export function ChatComposer({ value, onValueChange, onSend, onStop, busy = false, disabled = false, label = 'Message', sendLabel = 'Send message', stopLabel = 'Stop response', maxLength = 8000, placeholder, className, ...props }: ChatComposerProps) {
+export function ChatComposer({ value, onValueChange, onSend, onStop, busy = false, disabled = false, label = 'Message', sendLabel = 'Send message', stopLabel = 'Stop response', hint = 'Enter to send · Shift+Enter for a new line', maxLength = 8000, placeholder, className, ...props }: ChatComposerProps) {
   const id = React.useId()
   const sendable = !disabled && !busy && value.trim().length > 0 && value.length <= maxLength
   return <form {...props} className={cn('grid gap-3 rounded-2xl border border-border bg-card p-3', className)} onSubmit={(event) => { event.preventDefault(); if (sendable) onSend(value.trim()) }}>
@@ -31,7 +32,7 @@ export function ChatComposer({ value, onValueChange, onSend, onStop, busy = fals
       }
     }} />
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <p id={`${id}-hint`} className="text-xs text-muted-foreground">Enter to send · Shift+Enter for a new line</p>
+      <p id={`${id}-hint`} className="text-xs text-muted-foreground">{hint}</p>
       {busy && onStop ? <Button type="button" variant="outline" onClick={onStop}>{stopLabel}</Button> : <Button type="submit" disabled={!sendable}>{sendLabel}</Button>}
     </div>
   </form>

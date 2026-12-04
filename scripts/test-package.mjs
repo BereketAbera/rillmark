@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
+import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { spawn, spawnSync } from 'node:child_process'
 import { chromium, expect } from '@playwright/test'
@@ -27,7 +28,7 @@ const publishedVersion = process.env.RILLMARK_PACKAGE_VERSION
 const packageSpec = publishedVersion ? `rillmark@${publishedVersion}` : path.join(root, 'packages/rillmark')
 const pack = JSON.parse(run('npm', ['pack', packageSpec, '--registry=https://registry.npmjs.org', '--json', '--pack-destination', scratch], root, true))[0]
 const files = pack.files.map(({ path: name }) => name)
-for (const expected of ['dist/index.js', 'dist/index.d.ts', 'dist/ui/button.js', 'dist/ui/icon-button.d.ts', 'dist/styles.css', 'dist/theme.css', 'dist/tokens.json', 'src/ui/button.tsx', 'src/lib/rillmark-utils.ts', 'tailwind.css', 'LICENSE', 'README.md', 'skills/rillmark/SKILL.md', 'skills/rillmark/agents/openai.yaml']) assert(files.includes(expected), `Missing packed file: ${expected}`)
+for (const expected of ['dist/index.js', 'dist/index.d.ts', 'dist/ui/button.js', 'dist/blocks/project-dashboard.js', 'dist/blocks/project-dashboard.d.ts', 'dist/ui/icon-button.d.ts', 'dist/styles.css', 'dist/theme.css', 'dist/tokens.json', 'src/ui/button.tsx', 'src/lib/rillmark-utils.ts', 'tailwind.css', 'LICENSE', 'README.md', 'skills/rillmark/SKILL.md', 'skills/rillmark/agents/openai.yaml']) assert(files.includes(expected), `Missing packed file: ${expected}`)
 assert(files.every((file) => /^(dist\/|src\/|skills\/rillmark\/|package\.json$|tailwind\.css$|LICENSE$|README\.md$)/.test(file)), 'Package includes unintended files')
 assert(!files.some((file) => file.startsWith('node_modules/') || file.includes('tests/') || file.includes('styles.entry') || file.includes('tsconfig')), 'Package includes build-only files')
 
@@ -47,6 +48,7 @@ import { Combobox } from 'rillmark/combobox'
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from 'rillmark/dialog'
 import { NumberInput } from 'rillmark/number-input'
 import { TagInput } from 'rillmark/tag-input'
+import { ProjectDashboard } from 'rillmark/blocks/project-dashboard'
 import './app.css'
 
 const props: ButtonProps = { variant: 'soft', size: 'sm' }
@@ -73,6 +75,7 @@ function App() {
     </CardContent></Card>
     <Dialog><DialogTrigger asChild><Button variant="soft">Review details</Button></DialogTrigger><DialogContent><DialogTitle>Your workspace</DialogTitle><DialogDescription>{name} is ready for your next project.</DialogDescription><Button onClick={() => setSaved(true)}>Confirm review</Button></DialogContent></Dialog>
     <div data-testid="custom-utilities" className="custom-utilities bg-primary text-primary-foreground p-7">A little room for good work.</div>
+    <ProjectDashboard contentAs="div" defaultProjects={[{id:'packed',name:'Packed project',client:'Estuary',owner:'Ada',status:'active',progress:40,budget:1000}]}/>
   </main>
 }
 createRoot(document.getElementById('root')!).render(<App />)
@@ -90,15 +93,15 @@ for (const destination of ['.agents/skills/rillmark/SKILL.md', '.claude/skills/r
 const installedManifest = JSON.parse(await fs.readFile(path.join(app, 'node_modules/rillmark/package.json'), 'utf8'))
 assert.equal(installedManifest.name, 'rillmark')
 assert.equal(installedManifest.version, publishedVersion || JSON.parse(await fs.readFile(path.join(root, 'packages/rillmark/package.json'), 'utf8')).version)
-assert.deepEqual(Object.keys(installedManifest.dependencies).sort(), ['clsx', 'lucide-react', 'radix-ui', 'tailwind-merge'], 'Only the declared component runtime dependencies should ship')
+assert.deepEqual(Object.keys(installedManifest.dependencies).sort(), ['@tanstack/react-table', 'clsx', 'lucide-react', 'radix-ui', 'tailwind-merge'], 'Only the declared component runtime dependencies should ship')
 await assert.rejects(fs.access(path.join(app, 'node_modules/tailwindcss')), 'The default CSS path must work without Tailwind')
 const reactPaths = run('npm', ['ls', 'react', '--all', '--parseable'], app, true).trim().split('\n').filter((entry) => entry.endsWith('/node_modules/react'))
 assert.equal(new Set(await Promise.all(reactPaths.map((entry) => fs.realpath(entry)))).size, 1, 'React must be a single shared peer, not bundled or duplicated')
 run('node', ['--input-type=module', '-e', `import assert from 'node:assert/strict'; import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Button as RootButton } from 'rillmark'; import { Button } from 'rillmark/button'; assert.equal(RootButton, Button); assert.match(renderToString(createElement(Button, null, 'Package ready')), /Package ready/); console.log('Node ESM imports and server rendering passed.');`])
-run('node', ['--input-type=module', '-e', `const names = ${JSON.stringify(componentNames)}; for (const name of names) { const module = await import('rillmark/' + name); if (!Object.keys(module).length) throw new Error('Empty subpath: ' + name); } console.log(names.length + ' packaged component subpaths resolve.');`])
+run('node', ['--input-type=module', '-e', `const names = ${JSON.stringify(componentNames)}; for (const name of names) { const module = await import('rillmark/' + name); if (!Object.keys(module).length) throw new Error('Empty subpath: ' + name); } await import('rillmark/blocks/project-dashboard'); console.log(names.length + ' packaged component subpaths and dashboard block resolve.');`])
 
 const result = { version: installedManifest.version, source: publishedVersion ? 'public npm registry' : 'local packed artifact', tarball: path.join(artifacts, pack.filename), consumer: app, packageSize: pack.size, unpackedSize: pack.unpackedSize, integrity: pack.integrity, packedFiles: files, react: 'single shared peer', skill: 'Packaged canonical skill installed for Codex and Claude Code', runtimeDependencies: installedManifest.dependencies, modes: [] }
-const channel = process.env.PLAYWRIGHT_CHANNEL || (process.platform === 'darwin' ? 'chrome' : undefined)
+const channel = process.env.PLAYWRIGHT_CHANNEL
 const browser = await chromium.launch({ headless: process.env.RILLMARK_HEADED !== '1', channel })
 async function verify(mode) {
   run('npm', ['run', 'build'])
@@ -197,6 +200,11 @@ async function verify(mode) {
     await review.click()
     assert(parseFloat(await dialog.evaluate((node) => getComputedStyle(node).animationDuration)) <= 0.00001, 'Reduced motion must override preset animation')
     await page.keyboard.press('Escape')
+    await expect(page.locator('[data-slot=app-shell]')).toHaveCSS('display','grid')
+    await page.getByRole('searchbox',{name:'Search projects'}).fill('missing project')
+    await expect(page.getByText('No rows match these filters.')).toBeVisible()
+    await page.getByRole('button',{name:'Clear filters'}).click()
+    await expect(page.getByText('Packed project',{exact:true})).toBeVisible()
     assert.deepEqual(errors, [])
     result.modes.push({ mode, build: 'passed', imports: `root + all ${componentNames.length} component subpaths`, declarations: 'strict compilation plus invalid-variant rejection', styles: 'All six preset/appearance palettes, corners, portal styles, motion, CSS system preference, token override and 44px controls verified', keyboard: 'field label, combobox selection, number arrows, tag creation, dialog focus/escape/return verified', mobile: '390px, no horizontal overflow', pageErrors: errors })
   } finally {
@@ -210,6 +218,14 @@ try {
   await write('src/app.css', `@import "tailwindcss";\n@import "rillmark/tailwind.css";\n${layoutCss}\n`)
   await write('vite.config.ts', 'import { defineConfig } from "vite"\nimport react from "@vitejs/plugin-react"\nimport tailwindcss from "@tailwindcss/vite"\nexport default defineConfig({ plugins: [react(), tailwindcss()] })\n')
   await verify('tailwind')
+  await write('src/main.tsx', "import { createRoot } from 'react-dom/client'; import { Button } from 'rillmark'; createRoot(document.getElementById('root')!).render(<Button>Small consumer</Button>)")
+  run('npm', ['run', 'build'])
+  const jsFiles=(await fs.readdir(path.join(app,'dist/assets'))).filter(name=>name.endsWith('.js'))
+  const bundles=await Promise.all(jsFiles.map(name=>fs.readFile(path.join(app,'dist/assets',name))))
+  const gzipBytes=bundles.reduce((sum,buffer)=>sum+gzipSync(buffer).length,0)
+  assert(gzipBytes<100000,`Button-only consumer exceeded its 100 kB gzip budget: ${gzipBytes}`)
+  assert(bundles.every(buffer=>!buffer.toString().includes('manualPagination')),'Button-only root import must tree-shake the table engine')
+  result.buttonOnlyBundle={gzipBytes,budget:100000,tableEngineExcluded:true}
   await fs.copyFile(path.join(scratch, pack.filename), result.tarball)
   await fs.writeFile(path.join(artifacts, 'report.json'), json(result))
   console.log(json(result))

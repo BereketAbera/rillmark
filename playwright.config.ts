@@ -13,11 +13,15 @@ export default defineConfig({
   use: {
     baseURL: deployedSite || 'http://127.0.0.1:5173',
     headless: process.env.RILLMARK_HEADED !== '1',
-    channel: process.env.CI ? undefined : 'chrome',
     viewport: { width: 1440, height: 1000 },
     colorScheme: 'light',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', testMatch: /(?:release|rich-components)\.spec\.ts/, use: { browserName: 'firefox' } },
+    { name: 'webkit', testMatch: /(?:release|rich-components)\.spec\.ts/, use: { browserName: 'webkit' } },
+  ],
   webServer: deployedSite ? undefined : { command: 'npm run dev -- --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: !process.env.CI, timeout: 30_000 },
 })

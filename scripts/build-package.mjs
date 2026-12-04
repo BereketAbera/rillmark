@@ -30,11 +30,11 @@ await Promise.all([
 ])
 
 // Fail before packaging if emitted imports still require this repository's aliases.
-for (const folder of ['ui', 'lib']) {
+for (const folder of ['ui', 'lib', 'blocks']) {
   for (const file of await fs.readdir(path.join(outDir, folder))) {
     const source = await fs.readFile(path.join(outDir, folder, file), 'utf8')
     if (/['"]@\//.test(source)) throw new Error(`Unresolved repository alias in ${folder}/${file}`)
-    const canonical = path.join(packageDir, 'src', folder, file.replace(/\.d\.ts$|\.js$/, folder === 'ui' ? '.tsx' : '.ts'))
+    const canonical = path.join(packageDir, 'src', folder, file.replace(/\.d\.ts$|\.js$/, folder !== 'lib' ? '.tsx' : '.ts'))
     if (file.endsWith('.js') && (await fs.readFile(canonical, 'utf8')).startsWith('"use client"') && !source.startsWith('"use client"')) throw new Error(`Missing client boundary in ${file}`)
   }
 }

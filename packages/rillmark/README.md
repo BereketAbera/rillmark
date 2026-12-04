@@ -1,6 +1,6 @@
 # Rillmark
 
-52 expressive React components with three coordinated visual presets and accessible interaction. React 19 is required. The package and documentation use the same canonical Rillmark implementation.
+55 expressive React component modules with three coordinated visual presets and accessible interaction. React 19 is required. The package and documentation use the same canonical Rillmark implementation.
 
 [Documentation and live examples](https://rillmark.vercel.app)
 
@@ -75,3 +75,11 @@ This installs project-scoped copies through the standard Agent Skills installer.
 ## AI interface components
 
 `rillmark/conversation` exports `Conversation` and `Message`; `rillmark/chat-composer`, `rillmark/tool-call` and `rillmark/source-citation` provide a keyboard-aware composer, tool activity disclosure and versioned source links. They have no model SDK or backend dependency. Applications own message persistence, authorization, content sanitization, tool execution and retrieval. Use the compiling examples and generated API pages from this checkout until this version is released.
+
+## Advanced tables, shells and free blocks (0.3 preview)
+
+Import `DataTable` and `createDataTableState` from `rillmark/data-table`, `AppShell` and `AppShellNavItem` from `rillmark/app-shell`, or `ProjectDashboard` from `rillmark/blocks/project-dashboard`. Blocks use the same MIT license, CSS and tokens. The dashboard supports editable project records, bulk archive/undo, restore and CSV export; applications own persistence and authorization.
+
+DataTable uses TanStack Table 9 internally. Supply stable row and column IDs. Client mode transforms the complete dataset; controlled server mode delegates sorting, filtering and pagination together and requires the filtered total row count. Selection IDs can span remote pages. The block is available only through its dedicated subpath; primitive imports do not import the dashboard.
+
+Use `DirectionProvider` with the matching DOM `dir` for RTL Radix interactions. Set `contentAs="div"` on an embedded AppShell or dashboard to avoid nesting main landmarks. The full contract matrix and compiling integration guides live in this repository's docs.

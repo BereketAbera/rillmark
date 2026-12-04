@@ -44,5 +44,6 @@ Locally declared props (generated):
 | Pagination.page | `number` | Required |  |
 | Pagination.pageCount | `number` | Required |  |
 | Pagination.onPageChange | `(page: number) => void` | Required |  |
+| Pagination.labels | `Partial<PaginationLabels>` | Optional |  |
 
 [Readable source](../../source/pagination.tsx)

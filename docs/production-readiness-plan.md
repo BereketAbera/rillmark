@@ -105,7 +105,7 @@ The development implementation is now in place; current measured results and lim
 |---|---|---|
 | CORE-01–04 | Implemented and regression-tested. | Preserve checks through package release. |
 | DS-01–02 | Four reusable AI modules plus responsive Workbench shell, split canvas and source patterns implemented. | Review API ergonomics and extract additional patterns only from repeated application needs. |
-| QA-01–03 / API-01 | Chromium, all six palettes, a real hydration fixture and fresh packed consumers verified. | **P1:** focused Firefox/WebKit suite, screenshot comparison baselines, full contract matrix, Next fixture and manual device/AT evidence remain. |
+| QA-01–03 / API-01 | Chromium plus focused Firefox/WebKit, six-palette comparisons, the 55-module contract matrix and packed Vite/Next consumers implemented. | **P1:** real Safari/iOS and manual assistive-technology evidence remain; see the December checkpoint in IMPLEMENTATION.md. |
 | DOC-01 | Versioned immutable retrieval passages, package source/contracts and compiling docs implemented. | Keep inherited API limitations explicit; public API metadata still describes local props. |
 | APP-01–03 / TOOL-01 | Protected persistent chat, OpenRouter manual/Auto selection, eight tools, three draft templates, editing/restore/export and cancellation implemented. Official adapter requests, streaming, usage and cancellation verified with stubbed HTTP; real storage/tool behavior verified with a fixture model. | **P0 before live use:** configure the OpenRouter key and verify real streaming/tools/cancellation across the intended allowlist. |
 | RAG-01–02 | 229 passages, keyword/hybrid queries, embedding cache/version filters and archived citations implemented. Lexical cases and synthetic-vector integration checks pass. | **P1:** actual embedding/provider run, measured retrieval comparison and larger adversarial/no-answer evaluation set. |
@@ -125,3 +125,9 @@ The useful portfolio story is the complete, observable path from a sourced answe
 - Use OpenRouter with one server-side key for chat and embeddings. Support manual models and Auto Economy/Balanced/Quality with explicit candidate lists. Persist the selected model or routing policy per turn; Auto may select a different concrete model on each call within that turn. Keep embedding model identity fixed and independent. Legacy native OpenAI/Anthropic and AI Gateway choices remain opt-in through an explicit allowlist. Never store credentials in the frontend or repository.
 - Contabo host/domain/SSH and live model credentials are operational inputs, not reasons to leave the application or deployment artifacts unfinished.
 - Broader component expansion and third-party integrations remain explicitly prioritized follow-on work; all unsatisfied release gates stay visible.
+
+### Design-system milestone — 2026-12-04
+
+Release hardening now includes enforced component contracts, ref typing, focused RTL, three-engine interaction checks, a fixed-environment visual gate and a real packed Next.js consumer. The next product layer is implemented: DataTable (client/server state), responsive AppShell and the first free MIT dashboard block. See [integration guides](guides/blocks.md) and [current evidence](../IMPLEMENTATION.md).
+
+Remaining breadth is prioritized independently of this milestone: P1 manual Safari/iOS/assistive-technology review and localization completion; P2 date/calendar primitives, richer form patterns and additional dashboard/auth/settings blocks based on real consumer workflows. Spreadsheet editing, virtualization and complex charts should each receive a separate behavior and performance contract before being added.

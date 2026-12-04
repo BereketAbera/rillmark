@@ -12,8 +12,8 @@ export interface TimelineItemProps extends React.ComponentProps<'li'> {
 }
 
 export function TimelineItem({ className, icon, children, ...props }: TimelineItemProps) {
-  return <li className={cn('relative min-w-0 pb-6 pl-10 last:pb-0 before:absolute before:bottom-0 before:left-3.5 before:top-7 before:w-px before:bg-border last:before:hidden', className)} {...props}>
-    <span aria-hidden="true" className="absolute left-0 top-0 inline-flex size-7 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground [&_svg]:size-3.5">{icon ?? <span className="size-1.5 rounded-full bg-primary"/>}</span>
+  return <li className={cn('relative min-w-0 pb-6 ps-10 last:pb-0 before:absolute before:bottom-0 before:start-3.5 before:top-7 before:w-px before:bg-border last:before:hidden', className)} {...props}>
+    <span aria-hidden="true" className="absolute start-0 top-0 inline-flex size-7 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground [&_svg]:size-3.5">{icon ?? <span className="size-1.5 rounded-full bg-primary"/>}</span>
     {children}
   </li>
 }

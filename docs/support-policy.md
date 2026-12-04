@@ -10,16 +10,19 @@ Status: development policy for the unpublished `0.3.0-dev.0` checkout. The publi
 | TypeScript | Core/consumer compilation on TypeScript 6; Workbench strict compilation on TypeScript 7. |
 | Build/runtime | Node 24 tooling. Vite consumers verified; component library ships normal ESM and declarations. |
 | Styling | Precompiled CSS or Tailwind CSS 4 integration, tested independently. Three presets × light/dark/system appearance. |
-| Browser | Headless Chromium plus in-app interactive review. Firefox, WebKit, real Safari/iOS and screen readers remain release verification gaps. |
-| Server rendering | Node ESM/SSR plus representative Field, Input, Combobox and Dialog hydration verified. Next.js integration is not yet verified. |
-| Forms | Native form semantics where applicable; controlled/uncontrolled state and imperative refs follow documented component contracts. The comprehensive per-component matrix remains in the audit backlog. |
+| Browser | Full headless Chromium documentation suite plus in-app review. Focused Chromium/Firefox/WebKit release and dashboard flows are verified; real Safari/iOS and screen readers remain unverified. |
+| Server rendering | Node ESM/SSR plus a fresh packed Next.js 16.5 production build. Server/client boundaries, hydration, forms, portals and the dashboard/table/shell are verified. |
+| Forms | Native form semantics where applicable; controlled/uncontrolled state and imperative refs follow documented component contracts. The generated 55-module matrix is in [component contracts](component-contracts.md). |
 | Accessibility | Automated WCAG scans, keyboard/focus checks and reduced-motion coverage. No blanket conformance certification. Application composition still requires review. |
-| Localization | Caller-supplied labels and content; complete RTL, translated built-in copy and locale-specific input behavior are not yet verified. |
+| Localization | DirectionProvider, logical spacing, local/portalled RTL, keyboard direction and configurable DataTable/AppShell labels have focused coverage. Full RTL/locale coverage is not claimed; TagInput, FileDropzone, Stepper and the editable dashboard retain English copy. |
 | Workbench deployment | Single owner, one app process, PostgreSQL plus a persistent local Workflow volume, hosted models, separate Docker Compose project. No public multi-tenant or multi-replica support. |
+| Visual comparisons | Six palettes plus mobile/RTL controls and dashboard, compared in a fixed Linux Chromium/Node 24 image. Review process: [visual verification](visual-verification.md). |
 
 ## API maturity
 
 The original 48 modules retain their 0.2 imports and styling contracts. This development version fixes observed edge cases without intentionally removing an existing export or changing ordinary controlled-state behavior.
+
+DataTable, AppShell, DirectionProvider and the project dashboard are additive 0.3 preview APIs. The dashboard is free under MIT, with caller-owned persistence/authorization. DataTable supports bounded client/server tables; no spreadsheet grid or virtualization support is claimed.
 
 Conversation/Message, ChatComposer, ToolCall and SourceCitation are experimental during the 0.3 development period. They are UI-only: applications own authentication, safe content rendering, persistence and model/tool execution. The Workbench draft schemas and HTTP endpoints are application internals, not a separately versioned public platform API.
 

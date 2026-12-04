@@ -24,7 +24,8 @@
   },
   "include": [
     "src/ui/**/*.tsx",
-    "src/lib/**/*.ts"
+    "src/lib/**/*.ts",
+    "src/blocks/**/*.tsx"
   ],
   "exclude": [
     "dist"

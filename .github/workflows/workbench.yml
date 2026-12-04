@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with: { node-version: 24, cache: npm, cache-dependency-path: 'apps/workbench/package-lock.json' }
       - run: npm ci && npm run check && npm run build && npm run package:build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:package && npm run test:e2e
       - run: npm ci && npm run prepare:data && npm run typecheck && npm test && npm run test:export
         working-directory: apps/workbench

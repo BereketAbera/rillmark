@@ -29,15 +29,15 @@ export function ContextMenuContent({ className, collisionPadding = 12, forceMoun
 
 export type ContextMenuItemProps = React.ComponentProps<typeof ContextMenuPrimitive.Item> & { variant?: "default" | "danger"; inset?: boolean }
 export function ContextMenuItem({ className, inset, variant = "default", ...props }: ContextMenuItemProps) {
-  return <ContextMenuPrimitive.Item className={cn(itemStyles, inset && "pl-9", variant === "danger" && "text-destructive focus:bg-destructive/10 focus:text-destructive", className)} {...props} />
+  return <ContextMenuPrimitive.Item className={cn(itemStyles, inset && "ps-9", variant === "danger" && "text-destructive focus:bg-destructive/10 focus:text-destructive", className)} {...props} />
 }
 
 export function ContextMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>) {
-  return <ContextMenuPrimitive.CheckboxItem className={cn(itemStyles, "pl-9", className)} {...props}><span className="absolute left-3 flex size-4 items-center justify-center"><ContextMenuPrimitive.ItemIndicator><Check aria-hidden="true" size={16} /></ContextMenuPrimitive.ItemIndicator></span>{children}</ContextMenuPrimitive.CheckboxItem>
+  return <ContextMenuPrimitive.CheckboxItem className={cn(itemStyles, "ps-9", className)} {...props}><span className="absolute start-3 flex size-4 items-center justify-center"><ContextMenuPrimitive.ItemIndicator><Check aria-hidden="true" size={16} /></ContextMenuPrimitive.ItemIndicator></span>{children}</ContextMenuPrimitive.CheckboxItem>
 }
 
 export function ContextMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>) {
-  return <ContextMenuPrimitive.RadioItem className={cn(itemStyles, "pl-9", className)} {...props}><span className="absolute left-3 flex size-4 items-center justify-center"><ContextMenuPrimitive.ItemIndicator><Circle aria-hidden="true" size={8} fill="currentColor" /></ContextMenuPrimitive.ItemIndicator></span>{children}</ContextMenuPrimitive.RadioItem>
+  return <ContextMenuPrimitive.RadioItem className={cn(itemStyles, "ps-9", className)} {...props}><span className="absolute start-3 flex size-4 items-center justify-center"><ContextMenuPrimitive.ItemIndicator><Circle aria-hidden="true" size={8} fill="currentColor" /></ContextMenuPrimitive.ItemIndicator></span>{children}</ContextMenuPrimitive.RadioItem>
 }
 
 export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {
@@ -49,7 +49,7 @@ export function ContextMenuSeparator({ className, ...props }: React.ComponentPro
 }
 
 export function ContextMenuSubTrigger({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger>) {
-  return <ContextMenuPrimitive.SubTrigger className={cn(itemStyles, "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground", className)} {...props}>{children}<ChevronRight aria-hidden="true" className="ml-auto" /></ContextMenuPrimitive.SubTrigger>
+  return <ContextMenuPrimitive.SubTrigger className={cn(itemStyles, "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground", className)} {...props}>{children}<ChevronRight aria-hidden="true" className="ms-auto" /></ContextMenuPrimitive.SubTrigger>
 }
 
 export function ContextMenuSubContent({ className, collisionPadding = 12, forceMount, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {

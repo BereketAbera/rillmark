@@ -44,6 +44,7 @@ Locally declared props (generated):
 | ChatComposer.label | `string` | Message |  |
 | ChatComposer.sendLabel | `string` | Send message |  |
 | ChatComposer.stopLabel | `string` | Stop response |  |
+| ChatComposer.hint | `string` | Enter to send · Shift+Enter for a new line |  |
 | ChatComposer.maxLength | `number` | 8000 |  |
 | ChatComposer.placeholder | `string` | Optional |  |
 

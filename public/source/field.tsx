@@ -63,7 +63,7 @@ function FieldLabel({ className, children, ...props }: React.ComponentProps<"lab
   const field = React.useContext(FieldContext)
   return (
     <label id={field?.labelId} htmlFor={field?.id} className={cn("text-sm font-semibold leading-5 text-foreground", className)} {...props}>
-      {children}{field?.required && <span aria-hidden="true" className="ml-1 text-destructive">*</span>}
+      {children}{field?.required && <span aria-hidden="true" className="ms-1 text-destructive">*</span>}
     </label>
   )
 }

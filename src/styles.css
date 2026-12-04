@@ -1,7 +1,9 @@
 @import "tailwindcss" source(none);
 @import "./generated/theme.css";
 @source "../packages/rillmark/src/ui";
+@source "../packages/rillmark/src/blocks";
 @source "../examples/components";
+@source "../examples/blocks";
 @source "./";
 @source not "./generated";
 

@@ -10,11 +10,18 @@
 - [AI setup](./docs/ai.md): installable consuming skill and progressive discovery.
 - [Generated API](./api.json): exports and locally declared props from implementation.
 
+## Free blocks and integration
+
+- [Data tables](./docs/data-tables.md): client/server state, selection, loading and scale.
+- [Dashboard blocks](./docs/blocks.md): AppShell, persistence, CSV export and composition.
+- [Project dashboard](./docs/blocks/project-dashboard.md): compiling example and editable MIT source.
+
 ## Components
 
 - [Accordion](./docs/components/accordion.md): Detail when it is needed.
 - [AlertDialog](./docs/components/alert-dialog.md): A deliberate pause before a consequence.
 - [Alert](./docs/components/alert.md): Feedback with enough context to act.
+- [AppShell](./docs/components/app-shell.md): A workspace that finds its rhythm.
 - [Avatar](./docs/components/avatar.md): A recognizable presence, even without an image.
 - [Badge](./docs/components/badge.md): A small, readable signal.
 - [Breadcrumbs](./docs/components/breadcrumbs.md): A useful trail back.
@@ -28,7 +35,9 @@
 - [Command](./docs/components/command.md): Find the next action without leaving your work.
 - [ContextMenu](./docs/components/context-menu.md): Useful actions attached to the work.
 - [Conversation](./docs/components/conversation.md): A readable conversation with clear authorship.
+- [DataTable](./docs/components/data-table.md): Useful data, with room to act.
 - [Dialog](./docs/components/dialog.md): A focused task, with a clear way back.
+- [DirectionProvider](./docs/components/direction-provider.md): A shared direction for interactive controls.
 - [DropdownMenu](./docs/components/dropdown-menu.md): Actions, right where they belong.
 - [EmptyState](./docs/components/empty-state.md): A useful next step when there is nothing here.
 - [Field](./docs/components/field.md): Labels, help and errors that stay connected.

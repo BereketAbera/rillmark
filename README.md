@@ -1,6 +1,6 @@
 # Rillmark
 
-**Interfaces with a point of view.** An independent React design system for people and their coding agents, with 52 original components, three coordinated visual presets and five complete examples.
+**Interfaces with a point of view.** An independent React design system for people and their coding agents, with 55 component modules, three coordinated visual presets five complete examples and a reusable project dashboard block.
 
 **[Live documentation and examples](https://rillmark.vercel.app)** · **[npm 0.2.0](https://www.npmjs.com/package/rillmark)** · **[AI entry point](https://rillmark.vercel.app/llms.txt)** · **[Private repository](https://github.com/BereketAbera/rillmark)**
 
@@ -50,7 +50,7 @@ This registers component classes for scanning and provides semantic utilities. S
 | Patterns | EmptyState, Stepper, Timeline; complete searchable, validated and persistent workflows |
 | AI | Conversation/Message, ChatComposer, ToolCall, SourceCitation |
 
-All 52 components have compiling examples, live previews, readable source and generated local API metadata. The documentation includes search, preset and appearance controls, mobile previews, and five working applications: a project dashboard, workspace settings, resource discovery, a multi-step project brief and a team activity inbox. Search, validation, review, filtering, read/saved states, draft persistence and export work locally. These five examples run locally in the browser. The separate Workbench described below has its own protected backend.
+All 55 component modules have compiling examples, live previews, readable source and generated local API metadata. The documentation includes search, preset and appearance controls, mobile previews, and five working applications: a project dashboard, workspace settings, resource discovery, a multi-step project brief and a team activity inbox. Search, validation, review, filtering, read/saved states, draft persistence and export work locally. These five examples run locally in the browser. The separate Workbench described below has its own protected backend.
 
 ## AI Workbench
 
@@ -133,10 +133,18 @@ The build stage runs `npm ci` and `npm run build` on the builder's own platform 
 
 [`images.yml`](.github/workflows/images.yml) builds and smoke-tests `linux/amd64` on pull requests. On `main` it pushes `ghcr.io/bereketabera/rillmark/web:<first 12 characters of the commit>` for `linux/amd64` and `linux/arm64`, pulls the `linux/amd64` digest back to smoke-test it and scan it with trivy, and then records the index and `linux/amd64` digests in the run summary and an `image-digests` artifact. Both jobs also build `linux/arm64`, the pull request job into the cache only; the runners are x86-64, so its `apk upgrade` runs under QEMU.
 
+## Rich components and free blocks
+
+The unpublished 0.3 preview adds `rillmark/data-table`, `rillmark/app-shell` and `rillmark/blocks/project-dashboard`. The table supports client/server state, sorting, facets, search, visibility, selection and pagination. The dashboard adds create/edit, bulk archive/undo, restore, metrics and safe CSV export. It is free under MIT; storage and authorization stay application-owned.
+
+Read the [DataTable integration guide](docs/guides/data-tables.md), [block guide](docs/guides/blocks.md) and [component contract matrix](docs/component-contracts.md). Local demo: `/#/blocks/project-dashboard`.
+
+Run `npm run test:cross-browser` for focused Chromium/Firefox/WebKit flows, `npm run test:next` for a fresh packed Next.js consumer and `npm run test:visual` for screenshot comparisons in the pinned Linux browser image. See [visual review instructions](docs/visual-verification.md).
+
 ## Release boundaries
 
 See the [support matrix and change policy](docs/support-policy.md) for tested environments, experimental APIs and release gates.
 
-This scoped release excludes spreadsheet grids, rich-text editing and complex charts. Chromium is verified; dedicated Safari/Firefox, real touch-device and screen-reader sessions remain unverified. Automated accessibility checks supplement keyboard and visual review; they do not establish complete conformance.
+This scoped release excludes spreadsheet grids, rich-text editing and complex charts. Chromium has full documentation coverage; Firefox and WebKit have focused release and dashboard coverage. Real Safari/iOS, touch-device and screen-reader sessions remain unverified. Automated accessibility checks supplement keyboard and visual review; they do not establish complete conformance.
 
 MIT licensed. The documentation bundles DM Sans under the included [SIL Open Font License](public/licenses/dm-sans-OFL.txt); package consumers can load the font separately or keep the system fallback.

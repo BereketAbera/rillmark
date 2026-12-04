@@ -23,19 +23,19 @@ export function DropdownMenuContent({ className, sideOffset = 6, collisionPaddin
 export type DropdownMenuItemProps = React.ComponentProps<typeof DropdownMenuPrimitive.Item> & { variant?: "default" | "danger"; inset?: boolean }
 
 export function DropdownMenuItem({ className, inset, variant = "default", ...props }: DropdownMenuItemProps) {
-  return <DropdownMenuPrimitive.Item className={cn(itemStyles, inset && "pl-9", variant === "danger" && "text-destructive focus:bg-destructive/10 focus:text-destructive", className)} {...props} />
+  return <DropdownMenuPrimitive.Item className={cn(itemStyles, inset && "ps-9", variant === "danger" && "text-destructive focus:bg-destructive/10 focus:text-destructive", className)} {...props} />
 }
 
 export function DropdownMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>) {
-  return <DropdownMenuPrimitive.CheckboxItem className={cn(itemStyles, "pl-9", className)} {...props}>
-    <span className="absolute left-3 flex size-4 items-center justify-center"><DropdownMenuPrimitive.ItemIndicator><Check aria-hidden="true" size={16} /></DropdownMenuPrimitive.ItemIndicator></span>
+  return <DropdownMenuPrimitive.CheckboxItem className={cn(itemStyles, "ps-9", className)} {...props}>
+    <span className="absolute start-3 flex size-4 items-center justify-center"><DropdownMenuPrimitive.ItemIndicator><Check aria-hidden="true" size={16} /></DropdownMenuPrimitive.ItemIndicator></span>
     {children}
   </DropdownMenuPrimitive.CheckboxItem>
 }
 
 export function DropdownMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
-  return <DropdownMenuPrimitive.RadioItem className={cn(itemStyles, "pl-9", className)} {...props}>
-    <span className="absolute left-3 flex size-4 items-center justify-center"><DropdownMenuPrimitive.ItemIndicator><Circle aria-hidden="true" size={8} fill="currentColor" /></DropdownMenuPrimitive.ItemIndicator></span>
+  return <DropdownMenuPrimitive.RadioItem className={cn(itemStyles, "ps-9", className)} {...props}>
+    <span className="absolute start-3 flex size-4 items-center justify-center"><DropdownMenuPrimitive.ItemIndicator><Circle aria-hidden="true" size={8} fill="currentColor" /></DropdownMenuPrimitive.ItemIndicator></span>
     {children}
   </DropdownMenuPrimitive.RadioItem>
 }
@@ -50,7 +50,7 @@ export function DropdownMenuSeparator({ className, ...props }: React.ComponentPr
 
 export function DropdownMenuSubTrigger({ className, children, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>) {
   return <DropdownMenuPrimitive.SubTrigger className={cn(itemStyles, "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground", className)} {...props}>
-    {children}<ChevronRight aria-hidden="true" className="ml-auto" />
+    {children}<ChevronRight aria-hidden="true" className="ms-auto" />
   </DropdownMenuPrimitive.SubTrigger>
 }
 

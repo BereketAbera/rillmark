@@ -1,3 +1,4 @@
 /* Import after Tailwind CSS 4. Paths are relative to this package stylesheet. */
 @import "./dist/theme.css";
 @source "./dist/ui";
+@source "./dist/blocks";

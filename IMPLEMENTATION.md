@@ -1,5 +1,43 @@
 # Implementation checklist
 
+## Release hardening and data workspace checkpoint — 2026-12-04
+
+The unpublished **0.3.0-dev.0** candidate now has **55 component modules and one reusable free MIT dashboard block**. This checkpoint supersedes the older core verification gaps below; Workbench live-provider and deployment gates remain separate.
+
+- [x] Enforce a generated public contract matrix covering state/events, native refs, forms, keyboard behavior and localization boundaries for every component module.
+- [x] Correct presentational ref types; add DirectionProvider, logical spacing/Sheet sides, configurable close/pagination copy and mirrored decorative pagination arrows.
+- [x] Add DataTable with client/server ownership, sorting, facets, global search, stable row selection, column visibility, pagination and loading/error/empty states.
+- [x] Add AppShell with desktop collapse, mobile modal navigation, skip links, labels, focus return and responsive modal cleanup.
+- [x] Add the project dashboard block: derived metrics, create/edit, async save/retry, bulk archive/undo, restore and spreadsheet-safe CSV export. Keep persistence/authorization application-owned.
+- [x] Ship typed block subpaths, both CSS integrations, compiling examples, generated source, guides and agent-discoverable documentation.
+- [x] Add fresh packed Next.js verification and Linux screenshot comparisons to release CI. Interactive review stays in the in-app browser; automation stays headless.
+
+### Measured evidence for this milestone
+
+| Check | Result |
+|---|---|
+| `npm run check` | Passed generation/contracts/validation, TypeScript, ESLint and **62 unit tests**. Tests include stable selection, server delegation, page clamping, failed-save retry and CSV formula handling. |
+| `npm run build` | Passed. DataTable loads in a separate documentation chunk (19.67 kB gzip). |
+| Full `npm run test:e2e` | **63 checks passed**: full Chromium documentation/workflow suite plus focused Firefox/WebKit release and dashboard checks. |
+| Focused three-engine suite | **21 checks** passed across Chromium, Firefox and WebKit: release contracts plus dashboard/table/shell flows. |
+| Component accessibility sweep | **330 scans** passed: all 55 components in each of six palettes, headless Chromium. |
+| `npm run test:visual` | **14 tests / 16 reviewed snapshots** passed without update mode in digest-pinned Linux amd64 Playwright 1.64.1 / Node 24.22.2. Includes six control palettes, six dashboard palettes, mobile and RTL overlays. |
+| `npm run test:package` | Fresh tarball passed strict declarations, all 55 component subpaths plus the block, root imports/SSR, forms, six palettes and both precompiled/Tailwind 4 paths. Dashboard styles and filtering verified in both paths. |
+| Bundle isolation | Button-only production consumer, including React: **78,936 gzip bytes**, below the 100,000-byte gate; table engine excluded. The tarball is 96,667 bytes compressed. |
+| Next.js consumer | Packed Next.js **16.5.0** production build passed server rendering, hydration, forms, portals and dashboard/table/shell behavior including mobile navigation. |
+| Dependency audit | Root production tree: **zero known vulnerabilities** on 2026-12-04. |
+| Existing Workbench | Local-package metadata synchronized while preserving optional platform dependencies; install dry-run and TypeScript check passed. AI/backend behavior was not changed in this milestone. |
+| Interactive review | Project dashboard and editor reviewed in the in-app browser; no separate browser window opened. |
+
+Evidence is in ignored `evidence/npm-package/`, `evidence/next-consumer/` and `evidence/visual/`; reproducible baselines are committed under `tests/visual/snapshots/`. See [visual review workflow](docs/visual-verification.md), [DataTable integration](docs/guides/data-tables.md), [block integration](docs/guides/blocks.md) and [public contracts](docs/component-contracts.md).
+
+### Remaining boundaries
+
+- Real Safari/iOS, screen-reader sessions and complete localization remain release gates. Automated WebKit is not a real-device certification. English copy remains in TagInput, FileDropzone, Stepper and the editable dashboard block.
+- The dashboard demo resets on reload. Consumers must connect persistence, authorization and conflict handling; whole-collection mutations suit modest datasets. Use controlled server DataTable state for larger datasets. No virtualization, spreadsheet editing, grouped headers or infinite scrolling is claimed.
+- The AI Workbench still needs the server-side OpenRouter key, live evaluation and host-specific deployment/recovery verification documented in the previous checkpoint. These are not blockers to consuming the UI components locally.
+- No npm publication, remote push or production deployment was performed. Manual device/AT review and final API/support-policy disposition remain before calling the entire system stable.
+
 ## 0.3 development / Workbench checkpoint — 2026-11-25
 
 This branch is **0.3.0-dev.0**, unpublished and not deployed. It contains the audited core fixes, four experimental AI component modules (52 total), a functioning owner-only Workbench, a standalone Compose/Actions deployment package, and an original vector identity. It is a verified development candidate, not a claim that every production-readiness gate is complete.

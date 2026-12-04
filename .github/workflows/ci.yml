@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -23,14 +23,18 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Check generated source and documentation stay in sync
-        run: git diff --exit-code -- public src/generated
+        run: git diff --exit-code -- public src/generated docs/component-contracts.md
       - run: npm run build
       - run: npm audit --omit=dev --audit-level=low
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - name: Packed npm consumer and interaction checks
         run: npm run test:package
       - name: Headless browser interaction and accessibility checks
         run: npm run test:e2e
+      - name: Packed Next.js server and client consumer
+        run: npm run test:next
+      - name: Reviewed visual baselines in the canonical Linux browser image
+        run: npm run test:visual
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -40,6 +44,8 @@ jobs:
             test-results/
             docs/evidence/
             evidence/npm-package/
+            evidence/next-consumer/
+            evidence/visual/
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

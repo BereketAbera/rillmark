@@ -28,3 +28,5 @@ for (const [name, preset] of Object.entries({ fieldnotes: {}, ...tokens.presets 
   }
 }
 console.log(`Validated ${catalog.length} component sources, compiling examples, generated documentation and all six preset/appearance contrast palettes.`)
+
+assert(await fs.readFile("public/source/blocks/project-dashboard.tsx", "utf8") === await fs.readFile("packages/rillmark/src/blocks/project-dashboard.tsx", "utf8"), "Generated dashboard source must stay synchronized")

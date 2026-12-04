@@ -1,0 +1,9 @@
+import fs from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import { contracts } from './component-contracts.mjs'
+const names=(await fs.readdir('packages/rillmark/src/ui')).filter(file=>file.endsWith('.tsx')).map(file=>file.slice(0,-4)).sort()
+assert.deepEqual(Object.keys(contracts).sort(),names,'Every public component module needs an explicit contract entry.')
+for(const contract of Object.values(contracts)) await fs.access(contract.evidence)
+const rows=names.map(name=>{const c=contracts[name];return `| [${name}](../packages/rillmark/src/ui/${name}.tsx) | ${c.state} | ${c.ref} | ${c.forms} | ${c.interaction} | [Evidence](../${c.evidence}) |`})
+await fs.writeFile('docs/component-contracts.md',`# Public component contracts\n\nGenerated from source-audited entries in scripts/component-contracts.mjs. Update that file when adding or changing a component. This matrix describes intended contracts; linked tests provide representative evidence, not exhaustive coverage of every prop or every platform. Ref behavior applies to DOM-rendering parts; state-only roots/providers do not invent DOM nodes. Disabled and read-only are only supported where listed or provided by the underlying primitive.\n\nNative attributes, events and className are forwarded to their documented DOM target. Radix behavior remains subject to its primitive's API. Root direction and caller-supplied translations are independent of visual presets. Full built-in localization is not yet claimed: TagInput, FileDropzone and Stepper retain the limitations below.\n\n| Module | State and events | Ref target | Form/disabled/read-only | Interaction/localization | Representative evidence |\n|---|---|---|---|---|---|\n${rows.join('\n')}\n`)
+console.log(`Validated and documented ${names.length} public component contracts.`)

@@ -2,3 +2,4 @@
 @import "tailwindcss" source(none);
 @import "../../src/generated/theme.css";
 @source "./src/ui";
+@source "./src/blocks";

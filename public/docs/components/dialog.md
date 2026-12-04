@@ -54,6 +54,7 @@ Locally declared props (generated):
 | Component.prop | Type | Requirement/default | Description |
 |---|---|---|---|
 | DialogContent.asChild | `boolean` | Optional |  |
+| DialogContent.closeLabel | `string` | Close dialog |  |
 | DialogTitle.asChild | `boolean` | Optional |  |
 | DialogDescription.asChild | `boolean` | Optional |  |
 | DialogTrigger.asChild | `boolean` | Optional |  |

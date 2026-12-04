@@ -41,8 +41,8 @@ export function SelectContent({ className, children, position = "popper", sideOf
 
 export function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
   return (
-    <SelectPrimitive.Item data-slot="select-item" className={cn("relative flex min-h-11 w-full cursor-default items-center rounded-lg py-2 pr-3 pl-9 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className)} {...props}>
-      <span className="absolute left-3 flex size-4 items-center justify-center"><SelectPrimitive.ItemIndicator><svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2"><path d="m3 8 3 3 7-7" /></svg></SelectPrimitive.ItemIndicator></span>
+    <SelectPrimitive.Item data-slot="select-item" className={cn("relative flex min-h-11 w-full cursor-default items-center rounded-lg py-2 pe-3 ps-9 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className)} {...props}>
+      <span className="absolute start-3 flex size-4 items-center justify-center"><SelectPrimitive.ItemIndicator><svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-2"><path d="m3 8 3 3 7-7" /></svg></SelectPrimitive.ItemIndicator></span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   )

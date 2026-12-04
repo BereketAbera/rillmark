@@ -2,6 +2,11 @@
 
 ## 0.3.0-dev.0 (unreleased)
 
+- Add DataTable powered by TanStack Table 9: stable selection, single-column sorting, exact facets, global search, column visibility, bounded pagination, loading/error/empty states and controlled server mode.
+- Add responsive AppShell and a free MIT project dashboard block with create/edit, async save failures, bulk archive/undo, restore, derived metrics and formula-safe CSV export. Ship typed block subpaths and both CSS paths.
+- Add DirectionProvider, logical spacing, logical Sheet sides, translated close/pagination labels and ref typing on presentational components. Pagination arrows are now decorative and mirror in RTL; accessible button names are Previous/Next.
+- Add a generated 55-module contract matrix, focused Firefox/WebKit regressions, a packed Next.js 16 consumer and pinned Linux visual comparisons across all six palettes. Preserve explicit real-device/assistive-technology and full-localization release limits.
+
 - Fix Combobox cancelled reset, external form association and IME handling; normalize non-finite Progress and Pagination values.
 - Add experimental Conversation/Message, ChatComposer, ToolCall and SourceCitation modules with compiling docs and interaction coverage.
 - Add a separate AI Workbench with a model allowlist, persistent chat, typed draft tools, versioned retrieval, preview/edit/restore and deterministic React export.

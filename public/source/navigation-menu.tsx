@@ -32,7 +32,7 @@ export function NavigationMenuTrigger({ className, children, ...props }: React.C
 }
 
 export function NavigationMenuContent({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
-  return <NavigationMenuPrimitive.Content className={cn("left-0 top-0 grid w-[min(24rem,calc(100vw-2rem))] gap-1 p-2", className)} {...props} />
+  return <NavigationMenuPrimitive.Content className={cn("start-0 top-0 grid w-[min(24rem,calc(100vw-2rem))] gap-1 p-2", className)} {...props} />
 }
 
 export function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
@@ -40,7 +40,7 @@ export function NavigationMenuLink({ className, ...props }: React.ComponentProps
 }
 
 export function NavigationMenuViewport({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
-  return <div className="absolute left-0 top-full z-50">
+  return <div className="absolute start-0 top-full z-50">
     <NavigationMenuPrimitive.Viewport className={cn("relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl rounded-tr-(--radius-corner) border border-border bg-popover text-popover-foreground shadow-(--shadow-overlay) motion-safe:data-[state=open]:animate-rm-enter motion-safe:data-[state=closed]:animate-rm-exit", className)} {...props} />
   </div>
 }
