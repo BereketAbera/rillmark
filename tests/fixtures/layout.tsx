@@ -21,7 +21,7 @@ import { Combobox } from 'rillmark/combobox'
 import { TagInput } from 'rillmark/tag-input'
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel } from 'rillmark/alert-dialog'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuItem } from 'rillmark/dropdown-menu'
-import '../../src/styles.css'
+import './styles.css'
 
 const identifier = 'coastal_research_workspace_2026_annual_restoration_report'
 const direction = new URLSearchParams(location.search).get('dir') === 'rtl' ? 'rtl' : 'ltr'

@@ -9,6 +9,8 @@
 - [x] Pass generation/validation, TypeScript, ESLint, **62 unit tests**, the documentation build, fresh packed Vite and Next.js consumers, **82 browser tests** (two intentionally skipped duplicate catalog sweeps), **330 accessibility scans**, and **14 visual tests / 16 snapshots**. Workbench TypeScript and both existing fixture journeys pass with the updated package.
 - [x] Review embedded mobile AppShell navigation in the in-app browser. Stop the temporary Workbench fixture server and its isolated database afterward.
 - [x] Clarify that the live 0.3 documentation preview includes unreleased work; ordinary npm installation still installs the published release. Publishing this site does not publish npm or deploy the authenticated Workbench.
+- [x] Follow up on the live embedded dashboard review: use available content width for metric columns, heading size and status layout so currency amounts remain intact at 320–1440px. Add three-engine coverage and let dashboard journey tests target the real published route.
+- [x] Give consumer test fixtures their own Tailwind source declarations, eliminating accidental dependence on utilities used by unrelated production components.
 
 The geometry checks cover supported examples and deliberately long labels; they are not certification of every consumer composition, physical device or assistive technology. Evidence is in ignored `evidence/layout-audit/`, `evidence/visual/` and the local test reports. See [live iteration deployment](docs/live-iterations.md) for the separate documentation and Workbench paths.
 

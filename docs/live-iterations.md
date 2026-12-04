@@ -10,7 +10,7 @@ For each iteration:
 
 1. Run `npm run check`, `npm run build`, packed-consumer checks and the browser/visual checks appropriate to the change. Review intentional visual changes before refreshing snapshots.
 2. Commit the verified source. Publish only the resulting `dist/` artifact through the connected Vercel API, or deploy the repository with an authenticated Vercel CLI. The source project uses `vercel.json` to build Vite; an already-built static artifact needs deployment-scoped framework/build/install commands disabled and the output root set to the uploaded root. Never upload `.env`, Workbench runtime data or local evidence.
-3. Inspect the preview deployment, verify its asset/source contents and relevant interactions, then promote that same static artifact to the production domain. Run a public-site smoke test after promotion.
+3. Inspect the preview deployment and verify its asset/source contents. Create a production deployment from that preview's deployment ID with `target: "production"`, keeping the static build/install commands disabled; Vercel's promotion endpoint only accepts deployments already targeting production. Verify the resulting production assets and relevant interactions on the public domain. No application recompilation is needed for the uploaded static artifact.
 4. Record the deployment ID and source commit. Keep the previous production deployment available for rollback.
 
 The connected Vercel account can deploy this site without new user credentials. The local CLI credential was invalid during the December 4 audit; using the authenticated connector avoids requiring a local login. If that connection expires, reconnect Vercel or authenticate the CLI directly; do not put tokens in chat or Git.
@@ -24,3 +24,12 @@ The Compose and GitHub Actions release implementation already exists. To complet
 Follow [the deployment and recovery runbook](../deploy/workbench/README.md) for exact names and commands. The first release must verify HTTPS, a real provider turn, indexing, persistence, rollback and a disposable backup/restore drill. Each subsequent release can use the existing immutable-image workflow. The existing Kubernetes cluster is not involved.
 
 The site remains a clearly labeled **0.3 development preview** until the separate npm release gates are complete.
+
+## December 4 deployment record
+
+- Source: `48f581d38bf63d63768ec47d99ec656d216238a0`, pushed to `BereketAbera/rillmark` on `feat/production-workbench`.
+- Verified preview: `dpl_FaXTvnswrEcQGyLik4z6g2Uz3ojR`.
+- Production: `dpl_25Yi3FH7V6rCbfrmVcHxNJ6kZts9`, ready and assigned to `rillmark.vercel.app`.
+- Previous production retained: `dpl_DMuyuoSjD3zrDh6K3EQ7QnzZHshZ`.
+- Only the 270 compiled static files were deployed. The public HTML matches the local artifact byte-for-byte; preview source and installation documentation contain the expected updates. Direct scripted source fetches can trigger Vercel's security checkpoint; deployment protection remains enabled.
+- The initial public AppShell and NavigationMenu browser checks passed. The subsequent automated dashboard journey hit Vercel's browser-verification checkpoint before loading the application; the in-app browser loaded successfully after automatic verification. Do not weaken deployment protection to make a public smoke test pass.

@@ -1,0 +1,3 @@
+@import "../../src/styles.css";
+/* Fixture layout utilities must not depend on incidental component class names. */
+@source "./";

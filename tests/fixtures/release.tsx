@@ -13,7 +13,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from 'rillmark/tabs'
 import { DirectionProvider } from 'rillmark/direction-provider'
 import { Card, CardHeader, CardTitle, CardContent } from 'rillmark/card'
 import { Pagination } from 'rillmark/pagination'
-import '../../src/styles.css'
+import './styles.css'
 
 const options=[{value:'ada',label:'Ada Okafor'},{value:'maya',label:'Maya Chen'},{value:'niko',label:'Niko Berg',disabled:true}]
 function ReleaseFixture() {

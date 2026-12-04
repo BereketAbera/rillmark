@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-test.skip(Boolean(process.env.RILLMARK_SITE_URL),'Local consumer fixtures are not deployed.')
-test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/tests/fixtures/dashboard.html')})
+test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto(process.env.RILLMARK_SITE_URL ? '/#/blocks/project-dashboard' : '/tests/fixtures/dashboard.html')})
 test('table selection, filtering, sorting, bulk archive and undo preserve records',async({page})=>{
   await page.getByRole('button',{name:'Next',exact:true}).click()
   await expect(page.getByText('Grove workspace')).toBeVisible()

@@ -86,6 +86,17 @@ test('combobox options stay scrollable in a short mobile viewport',async({page})
  await expect(input).toHaveValue('Research project 20')
 })
 
+test('dashboard metrics fit the available content width without splitting amounts',async({page})=>{
+ await page.goto('/#/blocks/project-dashboard')
+ const amount=page.getByText('$212,450',{exact:true})
+ for(const width of [320,390,768,1024,1280,1440]) {
+  await page.setViewportSize({width,height:900})
+  await expect(amount).toBeVisible()
+  await expect.poll(()=>amount.evaluate(el=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)+1)).toBe(true)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+ }
+})
+
 test('all component demos fit a 320px viewport in both directions',async({page,browserName})=>{
  test.skip(browserName!=='chromium','The catalog sweep runs once; focused regressions run in all engines.')
  test.setTimeout(120_000)

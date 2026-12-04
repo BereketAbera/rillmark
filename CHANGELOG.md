@@ -2,6 +2,7 @@
 
 ## 0.3.0-dev.0 (unreleased)
 
+- Base dashboard metric columns, heading size and status layout on available content width, including when embedded beside documentation navigation.
 - Harden long-label reflow across text and action components; keep pagination actions aligned in narrow containers and align table headers with their cells.
 - Make AppShell respond to its container, fix RTL confirmation positioning and submenu arrows, constrain navigation/combobox overlays, and prevent documentation previews from clipping dropdowns.
 - Normalize native Meter colors and sizing; tighten the smallest documentation header and add mobile, RTL, long-content and container-resize regressions.
