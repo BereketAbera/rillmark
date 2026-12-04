@@ -8,6 +8,7 @@ from pathlib import Path
 from html import escape
 import json
 import shutil
+from brand_illustrations import build_illustrations
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'brand' / 'svg'
@@ -100,6 +101,8 @@ for kind,title,description in [('canvas','A screen taking shape','A blank canvas
 
 svg('flow-pattern',900,480,layer('Flow',flowing_lines()),'Rillmark flow pattern','Eight flowing contour lines for decorative use.')
 
+illustrations = build_illustrations(svg, layer, rect, path, mark)
+
 # One contact sheet makes size, contrast and family consistency easy to review.
 board=rect(0,0,1200,1000,PAPER)+rect(640,45,510,200,INK,24)
 board+=mark(INK,50,68,1.2)+wordmark(INK,205,105,1.15)+mark(PAPER,660,85,1)+wordmark(PAPER,780,120,1)
@@ -112,8 +115,8 @@ assets=[p.name for p in OUT.glob('*.svg')]
 for destination in [ROOT/'public'/'brand',ROOT/'apps'/'workbench'/'public'/'brand']:
     destination.mkdir(parents=True,exist_ok=True)
     for name in assets:
-        if name!='identity-board.svg': shutil.copyfile(OUT/name,destination/name)
+        if not name.endswith('-board.svg'): shutil.copyfile(OUT/name,destination/name)
 shutil.copyfile(OUT/'app-icon.svg',ROOT/'public'/'favicon.svg')
 shutil.copyfile(OUT/'app-icon.svg',ROOT/'apps'/'workbench'/'public'/'favicon.svg')
-(ROOT/'brand'/'manifest.json').write_text(json.dumps({'name':'Rillmark — a considered flow','generator':'scripts/generate-brand.py','palette':{'ink':INK,'paper':PAPER,'sage':SAGE,'moss':MOSS,'ochre':OCHRE},'assets':sorted(assets)},indent=2)+'\n')
+(ROOT/'brand'/'manifest.json').write_text(json.dumps({'name':'Rillmark — a considered flow','generator':'scripts/generate-brand.py','palette':{'ink':INK,'paper':PAPER,'sage':SAGE,'moss':MOSS,'ochre':OCHRE},'assets':sorted(assets),'illustrations':illustrations},indent=2)+'\n')
 print(f'Generated {len(assets)} original SVG masters and synchronized app assets.')

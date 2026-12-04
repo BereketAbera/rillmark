@@ -16,6 +16,8 @@
 - [Dashboard blocks](./docs/blocks.md): AppShell, persistence, CSV export and composition.
 - [Project dashboard](./docs/blocks/project-dashboard.md): compiling example and editable MIT source.
 
+- [Original illustrations](./docs/illustrations.md): free light/dark SVGs, Inkscape masters and usage guidance.
+
 ## Components
 
 - [Accordion](./docs/components/accordion.md): Detail when it is needed.

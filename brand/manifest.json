@@ -13,12 +13,51 @@
     "flow-landscape.svg",
     "flow-pattern.svg",
     "identity-board.svg",
+    "illustration-board.svg",
     "illustration-canvas.svg",
+    "illustration-find-thread-dark.svg",
+    "illustration-find-thread.svg",
+    "illustration-open-collection-dark.svg",
+    "illustration-open-collection.svg",
+    "illustration-quiet-inbox-dark.svg",
+    "illustration-quiet-inbox.svg",
+    "illustration-river-studio-dark.svg",
+    "illustration-river-studio.svg",
     "illustration-sources.svg",
     "illustration-tools.svg",
     "logo-reverse.svg",
     "logo.svg",
     "mark-reverse.svg",
     "mark.svg"
+  ],
+  "illustrations": [
+    {
+      "name": "river-studio",
+      "title": "A studio in flow",
+      "description": "A river ribbon connects a small working canvas, a sun and a family of considered interface blocks.",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "name": "open-collection",
+      "title": "Room for discoveries",
+      "description": "An open paper folio holds a botanical study and a winding route, with room for another discovery.",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "name": "find-thread",
+      "title": "Follow the thread",
+      "description": "A magnifying lens reveals the connection between scattered reference cards and a single flowing thread.",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "name": "quiet-inbox",
+      "title": "A little breathing room",
+      "description": "A completed note rests in a folded inbox beneath a rising sun and quiet river contours.",
+      "width": 640,
+      "height": 480
+    }
   ]
 }

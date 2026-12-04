@@ -1,5 +1,16 @@
 # Implementation checklist
 
+## Original vector collection — 2026-12-04
+
+- [x] Draw four original scenes in local Python geometry: a working studio, an open collection, a connected search and a quiet inbox. Supply matching light/dark palettes, named Inkscape layers and a review board.
+- [x] Use Inkscape 1.4.4 to render all 20 brand proof PNGs, export both vector PDF boards and convert the eight new web SVGs to paths. Keep the downloadable layered masters editable and package them with the MIT license in a reproducible ZIP.
+- [x] Add the responsive Collected currents gallery, individual SVG/collection downloads, homepage feature and illustrated discovery/activity/dashboard empty states. Reserve image dimensions, follow the existing theme state and keep decorative artwork out of the accessibility tree.
+- [x] Document usage, licensing and the two-step generation/export workflow; expose the guide to consuming agents. Assets are separate from the npm component distribution.
+- [x] Pass `npm run check` (62 unit tests), `npm run build`, fresh packed-consumer verification and 11 focused Chromium journeys. Pass the gallery workflow in Chromium, Firefox and WebKit: 320/1440px, all six preset/appearance combinations, 36 accessibility scans total, loaded artwork and both download formats.
+- [x] Validate unique SVG IDs, named layers, portable web geometry and ZIP integrity. Review the Inkscape proof board, mobile WebKit captures and the light/dark gallery in the in-app browser.
+
+The illustrations use no raster inputs, stock artwork, external resources or scene fonts. Real-device and assistive-technology release gates remain as documented below. Publication provenance is recorded in [live iterations](docs/live-iterations.md).
+
 ## Component layout audit — 2026-12-04
 
 - [x] Inspect all 55 component demos at 320, 390, 768 and 1440px, plus 320px RTL; exercise overlays and long identifiers in 240px consumer containers.
