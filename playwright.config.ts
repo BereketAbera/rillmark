@@ -20,8 +20,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
-    { name: 'firefox', testMatch: /(?:release|rich-components)\.spec\.ts/, use: { browserName: 'firefox' } },
-    { name: 'webkit', testMatch: /(?:release|rich-components)\.spec\.ts/, use: { browserName: 'webkit' } },
+    { name: 'firefox', testMatch: /(?:release|rich-components|layout)\.spec\.ts/, use: { browserName: 'firefox' } },
+    { name: 'webkit', testMatch: /(?:release|rich-components|layout)\.spec\.ts/, use: { browserName: 'webkit' } },
   ],
   webServer: deployedSite ? undefined : { command: 'npm run dev -- --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: !process.env.CI, timeout: 30_000 },
 })

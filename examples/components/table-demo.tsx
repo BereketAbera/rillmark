@@ -6,7 +6,7 @@ const projects = [{ name: "Coastal restoration", lead: "Maya Chen", notes: 12, s
 export default function ComponentDemo() {
   return <Table containerLabel="Project overview">
     <TableCaption>Current research projects and their field notes.</TableCaption>
-    <TableHeader><TableRow><TableHead>Project</TableHead><TableHead>Lead</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Notes</TableHead></TableRow></TableHeader>
-    <TableBody>{projects.map((project) => <TableRow key={project.name}><TableCell className="min-w-48 font-medium">{project.name}</TableCell><TableCell className="whitespace-nowrap">{project.lead}</TableCell><TableCell><Badge variant={project.status === "In progress" ? "accent" : "soft"}>{project.status}</Badge></TableCell><TableCell className="text-right tabular-nums">{project.notes}</TableCell></TableRow>)}</TableBody>
+    <TableHeader><TableRow><TableHead>Project</TableHead><TableHead>Lead</TableHead><TableHead>Status</TableHead><TableHead className="text-end">Notes</TableHead></TableRow></TableHeader>
+    <TableBody>{projects.map((project) => <TableRow key={project.name}><TableCell className="min-w-48 font-medium">{project.name}</TableCell><TableCell className="whitespace-nowrap">{project.lead}</TableCell><TableCell><Badge variant={project.status === "In progress" ? "accent" : "soft"}>{project.status}</Badge></TableCell><TableCell className="text-end tabular-nums">{project.notes}</TableCell></TableRow>)}</TableBody>
   </Table>
 }

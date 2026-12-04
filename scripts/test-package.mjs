@@ -200,7 +200,7 @@ async function verify(mode) {
     await review.click()
     assert(parseFloat(await dialog.evaluate((node) => getComputedStyle(node).animationDuration)) <= 0.00001, 'Reduced motion must override preset animation')
     await page.keyboard.press('Escape')
-    await expect(page.locator('[data-slot=app-shell]')).toHaveCSS('display','grid')
+    await expect(page.locator('[data-slot=app-shell]')).toHaveCSS('container-type','inline-size')
     await page.getByRole('searchbox',{name:'Search projects'}).fill('missing project')
     await expect(page.getByText('No rows match these filters.')).toBeVisible()
     await page.getByRole('button',{name:'Clear filters'}).click()

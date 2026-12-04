@@ -62,7 +62,7 @@ export function Command({ items, label = "Find an action", placeholder = "Search
     <p role="status" className={matches.length ? "sr-only" : "px-3 py-6 text-center text-sm text-muted-foreground"}>{matches.length ? `${matches.length} ${matches.length === 1 ? "action" : "actions"} available.` : emptyMessage}</p>
     <ul ref={listRef} id={resultsId} aria-label="Matching actions" className="max-h-72 space-y-1 overflow-y-auto p-1">
       {matches.map((item) => <li key={item.id}><button type="button" disabled={item.disabled} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-3 text-start text-sm transition-colors duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none" onClick={() => { item.onSelect(); onAction?.(item) }}>
-        {item.icon && <span aria-hidden="true" className="shrink-0 [&_svg]:size-4">{item.icon}</span>}<span className="min-w-0"><span className="block font-medium">{item.label}</span>{item.description && <span className="mt-0.5 block text-xs text-muted-foreground">{item.description}</span>}</span>
+        {item.icon && <span aria-hidden="true" className="shrink-0 [&_svg]:size-4">{item.icon}</span>}<span className="min-w-0 wrap-anywhere"><span className="block font-medium">{item.label}</span>{item.description && <span className="mt-0.5 block text-xs text-muted-foreground">{item.description}</span>}</span>
       </button></li>)}
     </ul>
   </div>

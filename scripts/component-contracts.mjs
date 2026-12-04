@@ -26,5 +26,5 @@ add('chat-composer','Controlled value/onValueChange; send/stop callbacks','Nativ
 add('tool-call','Native details open/onToggle; state and statusLabel are caller-owned','Native details','Not a form control','Keyboard disclosure; safe/redacted caller content','tests/ai-components.test.tsx')
 add('direction-provider','Controlled dir context','No DOM element or ref','Not applicable','Set matching DOM dir; propagates Radix direction through portals','tests/e2e/release.spec.ts')
 add('data-table','Controlled state/onStateChange or defaultState; server mode requires controlled state','Root div','Not a form field; actions default to button; loading disables transforms','Native table/sort semantics, stable IDs, bounded pages, configurable labels; no grid or virtualization claim','tests/data-table.test.tsx')
-add('app-shell','Controlled/default collapsed; controlled/internal mobileOpen','Root div','Not a form field','Skip link, landmarks, native links, Radix mobile focus trap/return; configurable labels','tests/e2e/rich-components.spec.ts')
+add('app-shell','Controlled/default collapsed; controlled/internal mobileOpen','Root div','Not a form field','Skip link, landmarks, native links, Radix mobile focus trap/return; container resize releases the modal; configurable labels','tests/e2e/rich-components.spec.ts')
 export { contracts }

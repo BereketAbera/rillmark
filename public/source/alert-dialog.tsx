@@ -1,16 +1,17 @@
 "use client"
 
 import * as React from "react"
-import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
+import { AlertDialog as AlertDialogPrimitive, Direction } from "radix-ui"
 import { cn } from "../lib/rillmark-utils"
 
 export const AlertDialog = AlertDialogPrimitive.Root
 export const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 
-export function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+export function AlertDialogContent({ className, dir: direction, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  const dir = Direction.useDirection(direction === 'rtl' || direction === 'ltr' ? direction : undefined)
   return <AlertDialogPrimitive.Portal>
     <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] motion-safe:data-[state=open]:animate-rm-enter motion-safe:data-[state=closed]:animate-rm-exit" />
-    <AlertDialogPrimitive.Content className={cn("fixed start-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto rounded-2xl rounded-tr-(--radius-corner) border border-border bg-popover p-6 text-popover-foreground shadow-(--shadow-overlay) outline-none motion-safe:data-[state=open]:animate-rm-enter motion-safe:data-[state=closed]:animate-rm-exit", className)} {...props} />
+    <AlertDialogPrimitive.Content dir={direction ?? dir} className={cn("fixed left-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto wrap-anywhere rounded-2xl rounded-tr-(--radius-corner) border border-border bg-popover p-6 text-popover-foreground shadow-(--shadow-overlay) outline-none motion-safe:data-[state=open]:animate-rm-enter motion-safe:data-[state=closed]:animate-rm-exit", className)} {...props} />
   </AlertDialogPrimitive.Portal>
 }
 

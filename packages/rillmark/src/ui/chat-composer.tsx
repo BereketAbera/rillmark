@@ -23,7 +23,7 @@ export type ChatComposerProps = Omit<React.ComponentProps<'form'>, 'onSubmit' | 
 export function ChatComposer({ value, onValueChange, onSend, onStop, busy = false, disabled = false, label = 'Message', sendLabel = 'Send message', stopLabel = 'Stop response', hint = 'Enter to send · Shift+Enter for a new line', maxLength = 8000, placeholder, className, ...props }: ChatComposerProps) {
   const id = React.useId()
   const sendable = !disabled && !busy && value.trim().length > 0 && value.length <= maxLength
-  return <form {...props} className={cn('grid gap-3 rounded-2xl border border-border bg-card p-3', className)} onSubmit={(event) => { event.preventDefault(); if (sendable) onSend(value.trim()) }}>
+  return <form {...props} className={cn('grid min-w-0 gap-3 wrap-anywhere rounded-2xl border border-border bg-card p-3', className)} onSubmit={(event) => { event.preventDefault(); if (sendable) onSend(value.trim()) }}>
     <label htmlFor={id} className="sr-only">{label}</label>
     <Textarea id={id} value={value} disabled={disabled} maxLength={maxLength} placeholder={placeholder} aria-describedby={`${id}-hint`} onChange={(event) => onValueChange(event.target.value)} onKeyDown={(event) => {
       if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {

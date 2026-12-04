@@ -13,7 +13,7 @@ export function TooltipProvider({ delayDuration = 400, ...props }: React.Compone
 
 export function TooltipContent({ className, sideOffset = 6, collisionPadding = 12, children, ...props }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   return <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content sideOffset={sideOffset} collisionPadding={collisionPadding} className={cn("z-50 max-w-64 rounded-lg border border-border bg-foreground px-3 py-2 text-xs leading-relaxed text-background shadow-md motion-safe:data-[state=delayed-open]:animate-rm-enter", className)} {...props}>
+    <TooltipPrimitive.Content sideOffset={sideOffset} collisionPadding={collisionPadding} className={cn("z-50 max-w-64 wrap-anywhere rounded-lg border border-border bg-foreground px-3 py-2 text-xs leading-relaxed text-background shadow-md motion-safe:data-[state=delayed-open]:animate-rm-enter", className)} {...props}>
       {children}
       <TooltipPrimitive.Arrow className="fill-foreground" />
     </TooltipPrimitive.Content>

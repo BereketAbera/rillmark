@@ -4,6 +4,8 @@ Rillmark is an independent React design system. Install one package, import fami
 
 ## Install
 
+This site previews **0.3.0-dev.0**. The command below installs the published npm release; the new DataTable, AppShell, dashboard block and latest fixes are still in development. To try this exact preview with repository access, run `npm ci`, `npm run package:build`, then `npm pack ./packages/rillmark` at the repository root. Install the resulting `.tgz` in your application. Publishing the documentation does not publish a new npm version.
+
 ```sh
 npm install rillmark
 ```

@@ -44,7 +44,7 @@ Your application owns authentication, authorization, storage, request cancellati
 
 ## AppShell on its own
 
-Import `AppShell` and `AppShellNavItem` from `rillmark/app-shell`. Supply brand, navigation, optional header and sidebar footer slots; the children become the main content. Native anchor props remain available for your router. Set `active` for the current route. Collapsed labels remain accessible and reveal native hover titles.
+Import `AppShell` and `AppShellNavItem` from `rillmark/app-shell`. Supply brand, navigation, optional header and sidebar footer slots; the children become the main content. Native anchor props remain available for your router. Set `active` for the current route. Collapsed labels remain accessible and reveal native hover titles. The shell uses its own width, not the browser width, to show desktop navigation at 768px. Narrow embedded panels get the same mobile navigation as a phone; expanding the container closes an open mobile panel and moves focus into the content.
 
 Use `collapsed`/`onCollapsedChange` and `mobileOpen`/`onMobileOpenChange` if your application owns these states. Use `defaultCollapsed` for an uncontrolled preference. Navigation closes after ordinary link activation; modified clicks retain native browser behavior. Resizing to desktop closes the mobile panel so a hidden modal cannot trap focus.
 

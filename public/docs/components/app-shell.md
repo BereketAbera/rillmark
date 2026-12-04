@@ -2,7 +2,7 @@
 
 A workspace that finds its rhythm.
 
-Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs="div" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.
+Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. Navigation responds to the shell container width (768px), including embedded panels. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs="div" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.
 
 ## Install
 

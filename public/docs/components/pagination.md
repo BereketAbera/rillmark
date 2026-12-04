@@ -2,7 +2,7 @@
 
 Move through a manageable set.
 
-Control page, pageCount and onPageChange. It disables boundary actions and announces page changes. Filter data before calculating the page count.
+Control page, pageCount and onPageChange. It disables boundary actions and announces page changes. Previous/Next stay together in narrow containers, with the status below. Filter data before calculating the page count.
 
 ## Install
 

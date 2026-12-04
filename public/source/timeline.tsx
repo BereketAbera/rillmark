@@ -3,7 +3,7 @@ import { cn } from '../lib/rillmark-utils'
 
 /** A chronological list. Supply a visible heading or aria-label for context. */
 export function Timeline({ className, ...props }: React.ComponentProps<'ol'>) {
-  return <ol data-slot="timeline" className={cn('grid min-w-0 gap-0', className)} {...props}/>
+  return <ol data-slot="timeline" className={cn('grid min-w-0 gap-0 wrap-anywhere', className)} {...props}/>
 }
 
 export interface TimelineItemProps extends React.ComponentProps<'li'> {

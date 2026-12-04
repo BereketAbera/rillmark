@@ -1,5 +1,17 @@
 # Implementation checklist
 
+## Component layout audit — 2026-12-04
+
+- [x] Inspect all 55 component demos at 320, 390, 768 and 1440px, plus 320px RTL; exercise overlays and long identifiers in 240px consumer containers.
+- [x] Fix wrapping and minimum sizing across text-bearing components, multiline action padding, adjacent Field control alignment, Table header alignment, SourceCitation version bounds, native Meter rendering, and RTL menu/toast details.
+- [x] Make Pagination and DataTable navigation fit narrow containers. Make AppShell respond to its own container and release mobile modal focus when expanded. Constrain NavigationMenu to its available width and keep its last link reachable. Fix RTL AlertDialog centering and short-screen Combobox scrolling.
+- [x] Add permanent consumer fixtures and cross-engine layout regressions, including the complete 55-component mobile LTR/RTL sweep. Refresh and inspect the affected Linux visual baselines.
+- [x] Pass generation/validation, TypeScript, ESLint, **62 unit tests**, the documentation build, fresh packed Vite and Next.js consumers, **82 browser tests** (two intentionally skipped duplicate catalog sweeps), **330 accessibility scans**, and **14 visual tests / 16 snapshots**. Workbench TypeScript and both existing fixture journeys pass with the updated package.
+- [x] Review embedded mobile AppShell navigation in the in-app browser. Stop the temporary Workbench fixture server and its isolated database afterward.
+- [x] Clarify that the live 0.3 documentation preview includes unreleased work; ordinary npm installation still installs the published release. Publishing this site does not publish npm or deploy the authenticated Workbench.
+
+The geometry checks cover supported examples and deliberately long labels; they are not certification of every consumer composition, physical device or assistive technology. Evidence is in ignored `evidence/layout-audit/`, `evidence/visual/` and the local test reports. See [live iteration deployment](docs/live-iterations.md) for the separate documentation and Workbench paths.
+
 ## Select caret spacing — 2026-12-04
 
 - [x] Replace every application-owned native select with shared `NativeSelect`: DataTable facets/page size, dashboard status editor, documentation preset picker, and Workbench model/preset/control selectors. Keep native events, forms, refs and keyboard behavior.

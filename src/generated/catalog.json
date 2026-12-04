@@ -222,7 +222,7 @@
     "title": "AppShell",
     "category": "Structure",
     "description": "A workspace that finds its rhythm.",
-    "guidance": "Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs=\"div\" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.",
+    "guidance": "Compose brand, navigation, header and content. Desktop collapse and mobile open state can be controlled. Navigation responds to the shell container width (768px), including embedded panels. AppShellNavItem preserves link semantics and closes mobile navigation on activation. Set contentAs=\"div\" when embedding inside an existing main landmark. Localize labels and use logical direction with DirectionProvider.",
     "exports": [
       "AppShell",
       "AppShellNavItem"
@@ -2262,7 +2262,7 @@
     "title": "Pagination",
     "category": "Structure",
     "description": "Move through a manageable set.",
-    "guidance": "Control page, pageCount and onPageChange. It disables boundary actions and announces page changes. Filter data before calculating the page count.",
+    "guidance": "Control page, pageCount and onPageChange. It disables boundary actions and announces page changes. Previous/Next stay together in narrow containers, with the status below. Filter data before calculating the page count.",
     "exports": [
       "Pagination"
     ],
@@ -3037,7 +3037,7 @@
       }
     ],
     "dependencies": [],
-    "example": "import { Badge } from \"rillmark/badge\"\nimport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"rillmark/table\"\n\nconst projects = [{ name: \"Coastal restoration\", lead: \"Maya Chen\", notes: 12, status: \"In progress\" }, { name: \"Spring research\", lead: \"Ada Okafor\", notes: 8, status: \"In review\" }, { name: \"Watershed atlas\", lead: \"Niko Alvarez\", notes: 24, status: \"In progress\" }]\n\nexport default function ComponentDemo() {\n  return <Table containerLabel=\"Project overview\">\n    <TableCaption>Current research projects and their field notes.</TableCaption>\n    <TableHeader><TableRow><TableHead>Project</TableHead><TableHead>Lead</TableHead><TableHead>Status</TableHead><TableHead className=\"text-right\">Notes</TableHead></TableRow></TableHeader>\n    <TableBody>{projects.map((project) => <TableRow key={project.name}><TableCell className=\"min-w-48 font-medium\">{project.name}</TableCell><TableCell className=\"whitespace-nowrap\">{project.lead}</TableCell><TableCell><Badge variant={project.status === \"In progress\" ? \"accent\" : \"soft\"}>{project.status}</Badge></TableCell><TableCell className=\"text-right tabular-nums\">{project.notes}</TableCell></TableRow>)}</TableBody>\n  </Table>\n}\n"
+    "example": "import { Badge } from \"rillmark/badge\"\nimport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"rillmark/table\"\n\nconst projects = [{ name: \"Coastal restoration\", lead: \"Maya Chen\", notes: 12, status: \"In progress\" }, { name: \"Spring research\", lead: \"Ada Okafor\", notes: 8, status: \"In review\" }, { name: \"Watershed atlas\", lead: \"Niko Alvarez\", notes: 24, status: \"In progress\" }]\n\nexport default function ComponentDemo() {\n  return <Table containerLabel=\"Project overview\">\n    <TableCaption>Current research projects and their field notes.</TableCaption>\n    <TableHeader><TableRow><TableHead>Project</TableHead><TableHead>Lead</TableHead><TableHead>Status</TableHead><TableHead className=\"text-end\">Notes</TableHead></TableRow></TableHeader>\n    <TableBody>{projects.map((project) => <TableRow key={project.name}><TableCell className=\"min-w-48 font-medium\">{project.name}</TableCell><TableCell className=\"whitespace-nowrap\">{project.lead}</TableCell><TableCell><Badge variant={project.status === \"In progress\" ? \"accent\" : \"soft\"}>{project.status}</Badge></TableCell><TableCell className=\"text-end tabular-nums\">{project.notes}</TableCell></TableRow>)}</TableBody>\n  </Table>\n}\n"
   },
   {
     "name": "tabs",

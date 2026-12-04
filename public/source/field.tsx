@@ -49,7 +49,7 @@ export function Field({ id, label, description, error, required, disabled, class
 
   return (
     <FieldContext.Provider value={context}>
-      <div data-slot="field" data-disabled={disabled || undefined} className={cn("grid min-w-0 gap-2", className)} {...props}>
+      <div data-slot="field" data-disabled={disabled || undefined} className={cn("grid min-w-0 content-start gap-2 wrap-anywhere", className)} {...props}>
         {label != null && <FieldLabel>{label}</FieldLabel>}
         {children}
         {description != null && <FieldDescription>{description}</FieldDescription>}

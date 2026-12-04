@@ -22,7 +22,7 @@ export interface StepperProps extends Omit<React.ComponentProps<'nav'>, 'onChang
 /** An ordered progress trail, optionally allowing navigation between steps. */
 export function Stepper({ steps, value, onValueChange, className, 'aria-label': label = 'Steps', ...props }: StepperProps) {
   const current = steps.findIndex((step) => step.id === value)
-  return <nav aria-label={label} data-slot="stepper" className={cn('min-w-0', className)} {...props}>
+  return <nav aria-label={label} data-slot="stepper" className={cn('min-w-0 wrap-anywhere', className)} {...props}>
     <ol className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">{steps.map((step, index) => {
       const active = index === current
       const completed = current >= 0 && index < current

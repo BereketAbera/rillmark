@@ -2,6 +2,10 @@
 
 ## 0.3.0-dev.0 (unreleased)
 
+- Harden long-label reflow across text and action components; keep pagination actions aligned in narrow containers and align table headers with their cells.
+- Make AppShell respond to its container, fix RTL confirmation positioning and submenu arrows, constrain navigation/combobox overlays, and prevent documentation previews from clipping dropdowns.
+- Normalize native Meter colors and sizing; tighten the smallest documentation header and add mobile, RTL, long-content and container-resize regressions.
+
 - Fix crowded native select arrows with a shared `NativeSelect`: inset carets, reserved text space and RTL support across DataTable, the dashboard editor, the documentation preset picker and Workbench controls.
 - Add DataTable powered by TanStack Table 9: stable selection, single-column sorting, exact facets, global search, column visibility, bounded pagination, loading/error/empty states and controlled server mode.
 - Add responsive AppShell and a free MIT project dashboard block with create/edit, async save failures, bulk archive/undo, restore, derived metrics and formula-safe CSV export. Ship typed block subpaths and both CSS paths.
