@@ -29,7 +29,8 @@ The site remains a clearly labeled **0.3 development preview** until the separat
 
 - Source: `48f581d38bf63d63768ec47d99ec656d216238a0`, pushed to `BereketAbera/rillmark` on `feat/production-workbench`.
 - Verified preview: `dpl_FaXTvnswrEcQGyLik4z6g2Uz3ojR`.
-- Production: `dpl_25Yi3FH7V6rCbfrmVcHxNJ6kZts9`, ready and assigned to `rillmark.vercel.app`.
+- Initial production: `dpl_25Yi3FH7V6rCbfrmVcHxNJ6kZts9`.
+- Final dashboard follow-up: source `413e5eca39ad9995277b513645230ea5c8cae3d7`, production `dpl_6u47r9jWogaMcazigQUZXq7SAci5`, ready and assigned to `rillmark.vercel.app`. Verified the new bundle, intact budget amount, create/save/filter behavior and final rendering in the in-app browser; reloaded to clear disposable demo edits.
 - Previous production retained: `dpl_DMuyuoSjD3zrDh6K3EQ7QnzZHshZ`.
 - Only the 270 compiled static files were deployed. The public HTML matches the local artifact byte-for-byte; preview source and installation documentation contain the expected updates. Direct scripted source fetches can trigger Vercel's security checkpoint; deployment protection remains enabled.
 - The initial public AppShell and NavigationMenu browser checks passed. The subsequent automated dashboard journey hit Vercel's browser-verification checkpoint before loading the application; the in-app browser loaded successfully after automatic verification. Do not weaken deployment protection to make a public smoke test pass.
